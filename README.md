@@ -6,24 +6,18 @@ A collection of custom CSS themes for [BTCPay Server](https://btcpayserver.org) 
 
 ## How to Use
 
-### Step 1 — Host the CSS file
+### Step 1 — Download the CSS file
 
-Upload your chosen `.css` file to any public HTTPS URL, for example:
-
-- Your own web server
-- A GitHub Gist (use the "Raw" URL)
-- A CDN like Cloudflare R2, AWS S3, or jsDelivr
+You may clone this repository with `git clone https://github.com/Liongrass/btcpay-css.git` or download the css files individually.
 
 ### Step 2 — Apply the theme in BTCPay Server
 
 1. Log in to your BTCPay Server instance.
-2. Navigate to your **Store → Point of Sale** (or **Crowdfund**) app.
-3. Open the app's **Settings** tab.
-4. Find the **Custom CSS** field (sometimes labelled "Stylesheet URL" or "Custom Stylesheet").
-5. Paste the full public URL to your `.css` file.
+2. Navigate to your **Store**
+3. Open the store's **Settings** tab.
+4. Find the **Custom CSS** field .
+5. Upload the `.css` file from your machine.
 6. Save.
-
-> **Tip:** You can also apply a custom CSS globally under **Store Settings → Branding**.
 
 ---
 
@@ -33,24 +27,25 @@ Upload your chosen `.css` file to any public HTTPS URL, for example:
 |-------|-------------|------|
 | **Cyberpunk** | Neon-soaked dystopia. Dark skies, cyan & magenta glow, glitch effects, sharp angles. | [cyberpunk.css](themes/cyberpunk.css) |
 | **Flower Power** | Groovy 1960s psychedelia. Hot pinks, sunflower yellows, peace & love. | [flowerpower.css](themes/flowerpower.css) |
-| **50s Diner** | Cherry red & chrome. Jukeboxes, milkshakes, and neon diner signs. | [50s-diner.css](themes/50s-diner.css) |
-| **Arab Shawarma** | Warm saffron, terracotta, and arabesque geometry. The bazaar awaits. | [arab-shawarma.css](themes/arab-shawarma.css) |
-| **Chinese New Year** | 恭喜发财! Red lanterns, golden dragons, and festive fireworks. | [chinese-new-year.css](themes/chinese-new-year.css) |
-| **Antique Bookstore** | Aged parchment, cracked leather, and dust motes in afternoon light. | [antique-bookstore.css](themes/antique-bookstore.css) |
+| **Diner** | Cherry red & chrome. Jukeboxes, milkshakes, and neon diner signs. | [diner.css](themes/diner.css) |
+| **Pita Bread** | Warm saffron, terracotta, and arabesque geometry. The bazaar awaits. | [pita.css](themes/pita.css) |
+| **Fortune Cookie** | Red lanterns, golden dragons, and festive fireworks. | [fortune_cookie.css](themes/fortune-cookie.css) |
+| **Antique Store** | Aged parchment, cracked leather, and dust motes in afternoon light. | [antique.css](themes/antique.css) |
 | **Alpine** | Crisp mountain air, fresh snowfields, pine forests, and cobalt skies. | [alpine.css](themes/alpine.css) |
-| **Heavy Metal** | Black skies, blood steel, chrome razors. Turn it up to eleven. | [heavy-metal.css](themes/heavy-metal.css) |
+| **Rock'n'Roll** | Black skies, blood steel, chrome razors. Turn it up to eleven. | [rock.css](themes/rock.css) |
 | **The Matrix** | There is no spoon. Follow the white rabbit. | [matrix.css](themes/matrix.css) |
-| **West Coast Indigenous Art** | Cedar red, raven black, and Pacific turquoise — inspired by Northwest Coast formline art traditions. | [west-coast-indigenous.css](themes/west-coast-indigenous.css) |
+| **West Coast** | Cedar red, raven black, and Pacific turquoise — inspired by Northwest Coast formline art traditions. | [west-coast.css](themes/west-coast.css) |
 
 ---
 
 ## Theme Details
 
 ### Cyberpunk
-- **Colors:** Near-black void `#0a0a1f` with neon cyan `#00FFFF` and magenta `#FF00FF` accents
-- **Font:** Orbitron (futuristic geometric), Share Tech Mono
-- **Shape:** Zero border-radius — all sharp angles; buttons use a parallelogram clip-path
-- **Animations:** Neon flicker on headings, pulsing glow on buttons, glitch effects, scanline overlay
+
+![Cyberpunk Point of Sale](screenshots/cyberpunk.png)
+
+![Cyberpunk Invoice](screenshots/cyberpunk_checkout.png)
+
 
 ### Flower Power
 - **Colors:** Warm cream `#FFF8E6` with hot pink `#FF6B9D`, sunflower yellow `#FFD93D`, and groovy purple `#9B59B6`
@@ -107,41 +102,6 @@ Upload your chosen `.css` file to any public HTTPS URL, for example:
 - **Animations:** Tide-in wave on cards, cedar glow pulse on buttons, raven wing on hover, dual-color progress bar (red to turquoise)
 
 ---
-
-## Adding Sounds
-
-CSS cannot play audio. To add sound effects matching your theme, include a small JavaScript snippet alongside your CSS — for example, using the [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) to play tones on button clicks:
-
-```javascript
-// Example: play a click tone on any .btn click
-document.addEventListener('click', (e) => {
-  if (!e.target.closest('.btn')) return;
-  const ctx = new (window.AudioContext || window.webkitAudioContext)();
-  const o = ctx.createOscillator();
-  const g = ctx.createGain();
-  o.connect(g);
-  g.connect(ctx.destination);
-  o.frequency.value = 880; // adjust per theme
-  g.gain.setValueAtTime(0.1, ctx.currentTime);
-  g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
-  o.start(ctx.currentTime);
-  o.stop(ctx.currentTime + 0.1);
-});
-```
-
-> BTCPay Server allows custom JavaScript injection via the **Embed** settings or via a self-hosted reverse proxy that injects scripts.
-
----
-
-## Notes
-
-- All themes import fonts from **Google Fonts** — ensure your BTCPay instance can reach `fonts.googleapis.com`, or self-host the fonts and update the `@import` URLs.
-- Themes override BTCPay's `--btcpay-*` CSS custom properties, so they are forward-compatible with BTCPay updates as long as Anthropic maintains the same variable names.
-- For dark-mode aware themes (Cyberpunk, Heavy Metal, The Matrix, Chinese New Year), users with a system dark-mode preference will already feel at home.
-- These themes work on: Point of Sale (Keypad & Cart views), Crowdfund pages, and the public checkout flow.
-
----
-
 ## License
 
 MIT — use freely, modify, share, and sell. Attribution appreciated but not required.
