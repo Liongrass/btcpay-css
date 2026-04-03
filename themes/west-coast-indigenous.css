@@ -1,0 +1,445 @@
+/* =============================================================================
+   WEST COAST INDIGENOUS ART — BTCPay CSS Theme
+   Inspired by the formline art traditions of the Northwest Coast Peoples —
+   the cedar red, raven black, and ocean turquoise of the Pacific Northwest.
+   Created with deep respect for these living artistic traditions.
+   ============================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Josefin+Sans:wght@400;600;700&family=Libre+Baskerville:wght@400;700&display=swap');
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+@keyframes raven-wing {
+  0%, 100% { transform: scaleX(1) rotate(0deg); }
+  25%       { transform: scaleX(1.03) rotate(-1deg); }
+  75%       { transform: scaleX(0.97) rotate(1deg); }
+}
+
+@keyframes tide-in {
+  0%   { transform: translateX(-6px); opacity: 0.7; }
+  50%  { transform: translateX(2px); opacity: 1; }
+  100% { transform: translateX(0px); opacity: 1; }
+}
+
+@keyframes cedar-glow {
+  0%, 100% { box-shadow: 0 0 6px rgba(198,59,42,0.25), inset 0 0 6px rgba(198,59,42,0.05); }
+  50%       { box-shadow: 0 0 12px rgba(198,59,42,0.4), inset 0 0 12px rgba(198,59,42,0.1); }
+}
+
+@keyframes salmon-run {
+  0%   { transform: translateX(-8px) rotate(-2deg); }
+  100% { transform: translateX(0px) rotate(0deg); }
+}
+
+@keyframes ovoid-pulse {
+  0%, 100% { border-radius: 50% 40% 50% 40% / 40% 50% 40% 50%; }
+  50%       { border-radius: 40% 50% 40% 50% / 50% 40% 50% 40%; }
+}
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES
+   ============================================================ */
+:root {
+  /* Border radius — organic ovoid shapes of formline art */
+  --btcpay-border-radius:     .4rem;
+  --btcpay-border-radius-l:   .9rem;
+  --btcpay-border-radius-xl:  1.8rem;
+  --btcpay-border-radius-xxl: 50% 40% 50% 40% / 30% 40% 30% 40%;
+
+  /* Transitions */
+  --btcpay-transition-duration-fast:    .2s;
+  --btcpay-transition-duration-default: .4s;
+  --btcpay-transition-duration-slow:    .7s;
+
+  /* Brand — cedar red, turquoise, raven black */
+  --btcpay-brand-primary:   #C63B2A;
+  --btcpay-brand-secondary: #3A9EA5;
+  --btcpay-brand-tertiary:  #A02E1F;
+  --btcpay-brand-dark:      #1B2B4B;
+
+  --btcpay-white:     #F5EFE0;
+  --btcpay-white-rgb: 245, 239, 224;
+
+  /* Neutral — birch bark cream to raven dark */
+  --btcpay-neutral-light-100: #FAF6EC;
+  --btcpay-neutral-light-100-rgb: 250,246,236;
+  --btcpay-neutral-light-200: #F5EFE0;
+  --btcpay-neutral-light-200-rgb: 245,239,224;
+  --btcpay-neutral-light-300: #E8D8B8;
+  --btcpay-neutral-light-300-rgb: 232,216,184;
+  --btcpay-neutral-light-400: #D8C098;
+  --btcpay-neutral-light-400-rgb: 216,192,152;
+  --btcpay-neutral-light-500: #A88060;
+  --btcpay-neutral-light-500-rgb: 168,128,96;
+  --btcpay-neutral-light-600: #785840;
+  --btcpay-neutral-light-600-rgb: 120,88,64;
+  --btcpay-neutral-light-700: #4A3828;
+  --btcpay-neutral-light-700-rgb: 74,56,40;
+  --btcpay-neutral-light-800: #2E2018;
+  --btcpay-neutral-light-800-rgb: 46,32,24;
+  --btcpay-neutral-light-900: #1B1008;
+  --btcpay-neutral-light-900-rgb: 27,16,8;
+
+  /* Primary scale — cedar red */
+  --btcpay-primary-100: #FCEAE8;
+  --btcpay-primary-100-rgb: 252,234,232;
+  --btcpay-primary-200: #F5C0BA;
+  --btcpay-primary-200-rgb: 245,192,186;
+  --btcpay-primary-300: #EC9088;
+  --btcpay-primary-300-rgb: 236,144,136;
+  --btcpay-primary-400: #E06056;
+  --btcpay-primary-400-rgb: 224,96,86;
+  --btcpay-primary-500: #C63B2A;
+  --btcpay-primary-500-rgb: 198,59,42;
+  --btcpay-primary-600: #A82E20;
+  --btcpay-primary-600-rgb: 168,46,32;
+  --btcpay-primary-700: #8A2118;
+  --btcpay-primary-700-rgb: 138,33,24;
+  --btcpay-primary-800: #6C1510;
+  --btcpay-primary-800-rgb: 108,21,16;
+  --btcpay-primary-900: #4E0908;
+  --btcpay-primary-900-rgb: 78,9,8;
+  --btcpay-primary-rgb: 198, 59, 42;
+
+  /* Green scale = cedar forest / sea kelp */
+  --btcpay-green-100: #E8F5EE;
+  --btcpay-green-100-rgb: 232,245,238;
+  --btcpay-green-500: #2E7A4A;
+  --btcpay-green-500-rgb: 46,122,74;
+  --btcpay-green-700: #1B5232;
+  --btcpay-green-700-rgb: 27,82,50;
+  --btcpay-green-900: #0A2E1A;
+  --btcpay-green-900-rgb: 10,46,26;
+  --btcpay-green-rgb: 46,122,74;
+
+  /* Blue scale = Pacific Ocean / raven feather sheen */
+  --btcpay-blue-100: #E4F4F6;
+  --btcpay-blue-100-rgb: 228,244,246;
+  --btcpay-blue-200: #B8E4E8;
+  --btcpay-blue-200-rgb: 184,228,232;
+  --btcpay-blue-300: #80CCDA;
+  --btcpay-blue-300-rgb: 128,204,218;
+  --btcpay-blue-500: #3A9EA5;
+  --btcpay-blue-500-rgb: 58,158,165;
+  --btcpay-blue-700: #1B6A72;
+  --btcpay-blue-700-rgb: 27,106,114;
+  --btcpay-blue-900: #0E3A40;
+  --btcpay-blue-900-rgb: 14,58,64;
+  --btcpay-blue-rgb: 58,158,165;
+
+  /* Yellow = sun on water */
+  --btcpay-yellow-100: #FFF8E0;
+  --btcpay-yellow-100-rgb: 255,248,224;
+  --btcpay-yellow-500: #D4940A;
+  --btcpay-yellow-500-rgb: 212,148,10;
+  --btcpay-yellow-700: #9A6A00;
+  --btcpay-yellow-700-rgb: 154,106,0;
+  --btcpay-yellow-900: #4A3200;
+  --btcpay-yellow-900-rgb: 74,50,0;
+  --btcpay-yellow-rgb: 212,148,10;
+
+  /* Red scale */
+  --btcpay-red-100: #FCEAE8;
+  --btcpay-red-100-rgb: 252,234,232;
+  --btcpay-red-500: #C63B2A;
+  --btcpay-red-500-rgb: 198,59,42;
+  --btcpay-red-700: #8A2118;
+  --btcpay-red-700-rgb: 138,33,24;
+  --btcpay-red-900: #4E0908;
+  --btcpay-red-900-rgb: 78,9,8;
+  --btcpay-red-rgb: 198,59,42;
+
+  /* Typography */
+  --btcpay-font-family-base:      'Josefin Sans', 'Cinzel', sans-serif;
+  --btcpay-font-family-monospace: 'Libre Baskerville', Georgia, serif;
+  --btcpay-font-size-m:   15px;
+  --btcpay-font-size-l:   21px;
+  --btcpay-font-size-xl:  28px;
+  --btcpay-font-size-xxl: 38px;
+  --btcpay-font-weight-normal:   400;
+  --btcpay-font-weight-semibold: 600;
+  --btcpay-font-weight-bold:     700;
+
+  /* Neutral tokens */
+  --btcpay-neutral-100: var(--btcpay-neutral-light-100);
+  --btcpay-neutral-200: var(--btcpay-neutral-light-200);
+  --btcpay-neutral-300: var(--btcpay-neutral-light-300);
+  --btcpay-neutral-400: var(--btcpay-neutral-light-400);
+  --btcpay-neutral-500: var(--btcpay-neutral-light-500);
+  --btcpay-neutral-600: var(--btcpay-neutral-light-600);
+  --btcpay-neutral-700: var(--btcpay-neutral-light-700);
+  --btcpay-neutral-800: var(--btcpay-neutral-light-800);
+  --btcpay-neutral-900: var(--btcpay-neutral-light-900);
+
+  /* Body */
+  --btcpay-body-bg-rgb:       245, 239, 224;
+  --btcpay-body-bg-light:     #FAF6EC;
+  --btcpay-body-bg-medium:    #E8D8B8;
+  --btcpay-body-bg-hover:     #F5EFE0;
+  --btcpay-body-text:         #1B2B4B;
+  --btcpay-body-text-muted:   #785840;
+  --btcpay-body-text-rgb:     27, 43, 75;
+  --btcpay-body-link:         #C63B2A;
+  --btcpay-body-link-rgb:     198, 59, 42;
+  --btcpay-body-link-accent:  #8A2118;
+  --btcpay-body-shadow:       rgba(198, 59, 42, 0.3);
+  --btcpay-body-border-light: #E8D8B8;
+  --btcpay-body-border-medium:#D8C098;
+
+  /* Header */
+  --btcpay-header-bg:          #1B2B4B;
+  --btcpay-header-text:        #F5EFE0;
+  --btcpay-header-link:        #F5EFE0;
+  --btcpay-header-link-accent: #3A9EA5;
+  --btcpay-header-link-active: #C63B2A;
+
+  /* Nav */
+  --btcpay-nav-link:         #785840;
+  --btcpay-nav-link-active:  #C63B2A;
+  --btcpay-nav-border-active:#3A9EA5;
+
+  /* Footer */
+  --btcpay-footer-bg:          #1B2B4B;
+  --btcpay-footer-text:        #A88060;
+  --btcpay-footer-link:        #D8C098;
+  --btcpay-footer-link-accent: #3A9EA5;
+
+  /* Form */
+  --btcpay-form-bg:          #FAF6EC;
+  --btcpay-form-bg-addon:    #E8D8B8;
+  --btcpay-form-text:        #1B2B4B;
+  --btcpay-form-text-label:  #4A3828;
+  --btcpay-form-border:      #D8C098;
+  --btcpay-form-border-hover:#C63B2A;
+  --btcpay-form-border-focus:#3A9EA5;
+  --btcpay-form-shadow-focus: rgba(58, 158, 165, 0.3);
+
+  /* Tiles */
+  --btcpay-bg-tile: #F5EFE0;
+  --btcpay-bg-dark: #1B2B4B;
+
+  /* Primary: cedar red */
+  --btcpay-primary:            #C63B2A;
+  --btcpay-primary-accent:     #8A2118;
+  --btcpay-primary-text:       #F5EFE0;
+  --btcpay-primary-text-hover: #FAF6EC;
+  --btcpay-primary-bg-hover:   #A82E20;
+  --btcpay-primary-bg-active:  #8A2118;
+  --btcpay-primary-border:     #C63B2A;
+  --btcpay-primary-shadow:     rgba(198, 59, 42, 0.4);
+
+  /* Secondary: birch cream */
+  --btcpay-secondary:            #F5EFE0;
+  --btcpay-secondary-text:       #1B2B4B;
+  --btcpay-secondary-text-hover: #1B2B4B;
+  --btcpay-secondary-border:     #3A9EA5;
+  --btcpay-secondary-shadow:     rgba(58, 158, 165, 0.3);
+
+  /* Success: cedar forest */
+  --btcpay-success:        #2E7A4A;
+  --btcpay-success-accent: #1B5232;
+  --btcpay-success-text:   #F5EFE0;
+  --btcpay-success-shadow: rgba(46, 122, 74, 0.4);
+
+  /* Info: Pacific turquoise */
+  --btcpay-info:        #3A9EA5;
+  --btcpay-info-accent: #1B6A72;
+  --btcpay-info-text:   #F5EFE0;
+  --btcpay-info-shadow: rgba(58, 158, 165, 0.4);
+
+  /* Warning: sun on water */
+  --btcpay-warning:        #D4940A;
+  --btcpay-warning-accent: #9A6A00;
+  --btcpay-warning-text:   #1B2B4B;
+  --btcpay-warning-shadow: rgba(212, 148, 10, 0.4);
+
+  /* Danger: cedar red */
+  --btcpay-danger:        #C63B2A;
+  --btcpay-danger-accent: #8A2118;
+  --btcpay-danger-text:   #F5EFE0;
+  --btcpay-danger-shadow: rgba(198, 59, 42, 0.4);
+}
+
+/* ============================================================
+   BODY — birch bark with subtle grain
+   ============================================================ */
+body {
+  background-color: #F5EFE0;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 60px,
+      rgba(27,43,75,0.015) 60px,
+      rgba(27,43,75,0.015) 61px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 40px,
+      rgba(198,59,42,0.015) 40px,
+      rgba(198,59,42,0.015) 41px
+    ),
+    radial-gradient(ellipse at 20% 30%, rgba(58,158,165,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(198,59,42,0.05) 0%, transparent 50%);
+}
+
+/* ============================================================
+   STORE HEADER — totem pole header
+   ============================================================ */
+.store-header,
+header.store-header {
+  background: #1B2B4B !important;
+  border-bottom: 4px solid #C63B2A !important;
+  box-shadow: 0 4px 0 #3A9EA5, 0 8px 20px rgba(27,43,75,0.3) !important;
+}
+
+.store-name {
+  font-family: 'Cinzel', serif !important;
+  font-weight: 700 !important;
+  color: #F5EFE0 !important;
+  letter-spacing: 0.08em;
+  text-shadow: 2px 2px 0 rgba(198,59,42,0.3);
+  animation: tide-in 0.6s ease-out;
+}
+
+/* ============================================================
+   CARDS — cedar plank style
+   ============================================================ */
+.card, .tile.card {
+  background: #FAF6EC !important;
+  border: 2px solid #E8D8B8 !important;
+  border-top: 4px solid #C63B2A !important;
+  box-shadow: 0 4px 15px rgba(27,43,75,0.12) !important;
+  transition: transform 0.4s, box-shadow 0.4s !important;
+  animation: tide-in 0.5s ease-out;
+}
+
+.card:hover, .tile.card:hover {
+  transform: translateY(-4px) !important;
+  border-top-color: #3A9EA5 !important;
+  box-shadow: 0 10px 25px rgba(27,43,75,0.2) !important;
+}
+
+/* ============================================================
+   BUTTONS — carved wood style
+   ============================================================ */
+.btn-primary {
+  background: #C63B2A !important;
+  border: 2px solid #8A2118 !important;
+  border-bottom: 4px solid #6C1510 !important;
+  color: #F5EFE0 !important;
+  font-family: 'Josefin Sans', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 0.95em !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.12em !important;
+  border-radius: 0.4rem !important;
+  padding: 0.65rem 1.8rem !important;
+  box-shadow: 0 4px 12px rgba(198,59,42,0.3) !important;
+  animation: cedar-glow 3.5s ease-in-out infinite;
+  transition: transform 0.2s, box-shadow 0.2s !important;
+}
+
+.btn-primary:hover {
+  background: #A82E20 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 20px rgba(198,59,42,0.4) !important;
+  animation: raven-wing 0.6s ease-in-out;
+}
+
+.btn-primary:active {
+  transform: translateY(2px) !important;
+  border-bottom-width: 2px !important;
+}
+
+.btn-secondary {
+  background: #F5EFE0 !important;
+  border: 2px solid #3A9EA5 !important;
+  border-bottom: 4px solid #1B6A72 !important;
+  color: #1B2B4B !important;
+  font-family: 'Josefin Sans', sans-serif !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.1em !important;
+  border-radius: 0.4rem !important;
+  box-shadow: 0 3px 10px rgba(58,158,165,0.2) !important;
+}
+
+.btn-secondary:hover {
+  background: #E4F4F6 !important;
+  border-color: #1B6A72 !important;
+}
+
+/* ============================================================
+   PROGRESS BAR — tide progress
+   ============================================================ */
+.progress {
+  background: #E8D8B8 !important;
+  border: 2px solid #D8C098 !important;
+  border-radius: 0.4rem !important;
+  height: 1rem !important;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, #C63B2A 0%, #3A9EA5 100%) !important;
+  border-radius: 0.4rem !important;
+}
+
+/* ============================================================
+   FORM CONTROLS
+   ============================================================ */
+.form-control, .form-select {
+  background: #FAF6EC !important;
+  color: #1B2B4B !important;
+  border: 2px solid #D8C098 !important;
+  border-radius: 0.4rem !important;
+  font-family: 'Josefin Sans', sans-serif !important;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #3A9EA5 !important;
+  box-shadow: 0 0 0 3px rgba(58,158,165,0.2) !important;
+}
+
+/* ============================================================
+   OFFCANVAS — cedar bark panel
+   ============================================================ */
+.offcanvas {
+  background: #F5EFE0 !important;
+  border-left: 4px solid #C63B2A !important;
+  box-shadow: -8px 0 25px rgba(27,43,75,0.15) !important;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer, .store-footer {
+  border-top: 4px solid #3A9EA5 !important;
+  box-shadow: 0 -2px 0 #C63B2A !important;
+}
+
+/* ============================================================
+   BADGE — carved tag
+   ============================================================ */
+.badge {
+  font-family: 'Josefin Sans', sans-serif !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+}
+
+/* ============================================================
+   SCROLLBAR — cedar grain
+   ============================================================ */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #E8D8B8; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #C63B2A, #3A9EA5);
+  border-radius: 4px;
+}
+
+::selection {
+  background: #C63B2A;
+  color: #F5EFE0;
+}

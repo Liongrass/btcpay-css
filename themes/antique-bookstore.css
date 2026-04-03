@@ -1,0 +1,419 @@
+/* =============================================================================
+   ANTIQUE BOOKSTORE — BTCPay CSS Theme
+   Aged parchment, cracked leather, and dust motes in afternoon light.
+   ============================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&display=swap');
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+@keyframes dust-mote {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.3; }
+  100% { transform: translateY(-120px) translateX(30px); opacity: 0; }
+}
+
+@keyframes page-turn {
+  0%, 100% { transform: perspective(800px) rotateY(0deg); }
+  50%       { transform: perspective(800px) rotateY(-3deg); }
+}
+
+@keyframes ink-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes candle-flicker {
+  0%, 90%, 100% { text-shadow: 1px 1px 3px rgba(160,100,40,0.4); }
+  92%, 96%      { text-shadow: none; }
+  94%, 98%      { text-shadow: 1px 1px 8px rgba(200,140,60,0.6); }
+}
+
+@keyframes sepia-pulse {
+  0%, 100% { filter: sepia(0.1); }
+  50%       { filter: sepia(0.25); }
+}
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES
+   ============================================================ */
+:root {
+  /* Border radius — subtle, classic elegance */
+  --btcpay-border-radius:     .15rem;
+  --btcpay-border-radius-l:   .3rem;
+  --btcpay-border-radius-xl:  .5rem;
+  --btcpay-border-radius-xxl: .75rem;
+
+  /* Slower, deliberate transitions */
+  --btcpay-transition-duration-fast:    .25s;
+  --btcpay-transition-duration-default: .4s;
+  --btcpay-transition-duration-slow:    .7s;
+
+  /* Brand */
+  --btcpay-brand-primary:   #5C3317;
+  --btcpay-brand-secondary: #B8860B;
+  --btcpay-brand-tertiary:  #8B5A2B;
+  --btcpay-brand-dark:      #2C1A0E;
+
+  --btcpay-white:     #F9F3E8;
+  --btcpay-white-rgb: 249, 243, 232;
+
+  /* Neutral — parchment & aged paper */
+  --btcpay-neutral-light-100: #F9F3E8;
+  --btcpay-neutral-light-100-rgb: 249,243,232;
+  --btcpay-neutral-light-200: #F4E4C1;
+  --btcpay-neutral-light-200-rgb: 244,228,193;
+  --btcpay-neutral-light-300: #E8D0A0;
+  --btcpay-neutral-light-300-rgb: 232,208,160;
+  --btcpay-neutral-light-400: #D4B880;
+  --btcpay-neutral-light-400-rgb: 212,184,128;
+  --btcpay-neutral-light-500: #B89060;
+  --btcpay-neutral-light-500-rgb: 184,144,96;
+  --btcpay-neutral-light-600: #906840;
+  --btcpay-neutral-light-600-rgb: 144,104,64;
+  --btcpay-neutral-light-700: #6A4828;
+  --btcpay-neutral-light-700-rgb: 106,72,40;
+  --btcpay-neutral-light-800: #4A2E18;
+  --btcpay-neutral-light-800-rgb: 74,46,24;
+  --btcpay-neutral-light-900: #2C1A0E;
+  --btcpay-neutral-light-900-rgb: 44,26,14;
+
+  /* Primary scale — deep brown */
+  --btcpay-primary-100: #F9EFE4;
+  --btcpay-primary-100-rgb: 249,239,228;
+  --btcpay-primary-200: #EDD5B8;
+  --btcpay-primary-200-rgb: 237,213,184;
+  --btcpay-primary-300: #D9B48C;
+  --btcpay-primary-300-rgb: 217,180,140;
+  --btcpay-primary-400: #C49360;
+  --btcpay-primary-400-rgb: 196,147,96;
+  --btcpay-primary-500: #A0622A;
+  --btcpay-primary-500-rgb: 160,98,42;
+  --btcpay-primary-600: #7A461E;
+  --btcpay-primary-600-rgb: 122,70,30;
+  --btcpay-primary-700: #5C3317;
+  --btcpay-primary-700-rgb: 92,51,23;
+  --btcpay-primary-800: #3E2210;
+  --btcpay-primary-800-rgb: 62,34,16;
+  --btcpay-primary-900: #201109;
+  --btcpay-primary-900-rgb: 32,17,9;
+  --btcpay-primary-rgb: 92, 51, 23;
+
+  /* Green scale = verdigris/old ink */
+  --btcpay-green-100: #EEF4EE;
+  --btcpay-green-100-rgb: 238,244,238;
+  --btcpay-green-500: #4A6741;
+  --btcpay-green-500-rgb: 74,103,65;
+  --btcpay-green-700: #2E4428;
+  --btcpay-green-700-rgb: 46,68,40;
+  --btcpay-green-900: #182418;
+  --btcpay-green-900-rgb: 24,36,24;
+  --btcpay-green-rgb: 74,103,65;
+
+  /* Blue = faded ink blue */
+  --btcpay-blue-100: #EEF0F8;
+  --btcpay-blue-100-rgb: 238,240,248;
+  --btcpay-blue-500: #3A4E7A;
+  --btcpay-blue-500-rgb: 58,78,122;
+  --btcpay-blue-700: #253358;
+  --btcpay-blue-700-rgb: 37,51,88;
+  --btcpay-blue-900: #111E3A;
+  --btcpay-blue-900-rgb: 17,30,58;
+  --btcpay-blue-rgb: 58,78,122;
+
+  /* Yellow = antique gold */
+  --btcpay-yellow-100: #FFF8DC;
+  --btcpay-yellow-100-rgb: 255,248,220;
+  --btcpay-yellow-500: #B8860B;
+  --btcpay-yellow-500-rgb: 184,134,11;
+  --btcpay-yellow-700: #7A5800;
+  --btcpay-yellow-700-rgb: 122,88,0;
+  --btcpay-yellow-900: #3A2800;
+  --btcpay-yellow-900-rgb: 58,40,0;
+  --btcpay-yellow-rgb: 184,134,11;
+
+  /* Red = faded crimson */
+  --btcpay-red-100: #F8ECEA;
+  --btcpay-red-100-rgb: 248,236,234;
+  --btcpay-red-500: #8B1A1A;
+  --btcpay-red-500-rgb: 139,26,26;
+  --btcpay-red-700: #5E0E0E;
+  --btcpay-red-700-rgb: 94,14,14;
+  --btcpay-red-900: #320606;
+  --btcpay-red-900-rgb: 50,6,6;
+  --btcpay-red-rgb: 139,26,26;
+
+  /* Typography */
+  --btcpay-font-family-base:      'Lora', 'Playfair Display', Georgia, serif;
+  --btcpay-font-family-monospace: 'IM Fell English', 'Courier New', monospace;
+  --btcpay-font-size-m:   15px;
+  --btcpay-font-size-l:   21px;
+  --btcpay-font-size-xl:  28px;
+  --btcpay-font-size-xxl: 38px;
+  --btcpay-font-weight-normal:   400;
+  --btcpay-font-weight-semibold: 600;
+  --btcpay-font-weight-bold:     700;
+
+  /* Neutral tokens */
+  --btcpay-neutral-100: var(--btcpay-neutral-light-100);
+  --btcpay-neutral-200: var(--btcpay-neutral-light-200);
+  --btcpay-neutral-300: var(--btcpay-neutral-light-300);
+  --btcpay-neutral-400: var(--btcpay-neutral-light-400);
+  --btcpay-neutral-500: var(--btcpay-neutral-light-500);
+  --btcpay-neutral-600: var(--btcpay-neutral-light-600);
+  --btcpay-neutral-700: var(--btcpay-neutral-light-700);
+  --btcpay-neutral-800: var(--btcpay-neutral-light-800);
+  --btcpay-neutral-900: var(--btcpay-neutral-light-900);
+
+  /* Body */
+  --btcpay-body-bg-rgb:       244, 228, 193;
+  --btcpay-body-bg-light:     #F9F3E8;
+  --btcpay-body-bg-medium:    #E8D0A0;
+  --btcpay-body-bg-hover:     #F4EBD0;
+  --btcpay-body-text:         #2C1A0E;
+  --btcpay-body-text-muted:   #906840;
+  --btcpay-body-text-rgb:     44, 26, 14;
+  --btcpay-body-link:         #5C3317;
+  --btcpay-body-link-rgb:     92, 51, 23;
+  --btcpay-body-link-accent:  #3E2210;
+  --btcpay-body-shadow:       rgba(92, 51, 23, 0.3);
+  --btcpay-body-border-light: #E8D0A0;
+  --btcpay-body-border-medium:#D4B880;
+
+  /* Header */
+  --btcpay-header-bg:          #2C1A0E;
+  --btcpay-header-text:        #F4E4C1;
+  --btcpay-header-link:        #E8D0A0;
+  --btcpay-header-link-accent: #B8860B;
+  --btcpay-header-link-active: #D4B880;
+
+  /* Nav */
+  --btcpay-nav-link:         #906840;
+  --btcpay-nav-link-active:  #5C3317;
+  --btcpay-nav-border-active:#B8860B;
+
+  /* Footer */
+  --btcpay-footer-bg:          #2C1A0E;
+  --btcpay-footer-text:        #906840;
+  --btcpay-footer-link:        #B89060;
+  --btcpay-footer-link-accent: #D4B880;
+
+  /* Form */
+  --btcpay-form-bg:          #F9F3E8;
+  --btcpay-form-bg-addon:    #E8D0A0;
+  --btcpay-form-text:        #2C1A0E;
+  --btcpay-form-text-label:  #6A4828;
+  --btcpay-form-border:      #D4B880;
+  --btcpay-form-border-hover:#5C3317;
+  --btcpay-form-border-focus:#B8860B;
+  --btcpay-form-shadow-focus: rgba(184, 134, 11, 0.3);
+
+  /* Tiles */
+  --btcpay-bg-tile: #F9F3E8;
+  --btcpay-bg-dark: #2C1A0E;
+
+  /* Primary: deep brown */
+  --btcpay-primary:            #5C3317;
+  --btcpay-primary-accent:     #3E2210;
+  --btcpay-primary-text:       #F4E4C1;
+  --btcpay-primary-text-hover: #F9F3E8;
+  --btcpay-primary-bg-hover:   #4A2E18;
+  --btcpay-primary-bg-active:  #3E2210;
+  --btcpay-primary-border:     #5C3317;
+  --btcpay-primary-shadow:     rgba(92, 51, 23, 0.4);
+
+  /* Secondary: antique gold */
+  --btcpay-secondary:            #F4E4C1;
+  --btcpay-secondary-text:       #2C1A0E;
+  --btcpay-secondary-text-hover: #2C1A0E;
+  --btcpay-secondary-border:     #B8860B;
+  --btcpay-secondary-shadow:     rgba(184, 134, 11, 0.3);
+
+  /* Success: verdigris */
+  --btcpay-success:        #4A6741;
+  --btcpay-success-accent: #2E4428;
+  --btcpay-success-text:   #F9F3E8;
+  --btcpay-success-shadow: rgba(74, 103, 65, 0.4);
+
+  /* Info: faded blue */
+  --btcpay-info:        #3A4E7A;
+  --btcpay-info-accent: #253358;
+  --btcpay-info-text:   #F9F3E8;
+  --btcpay-info-shadow: rgba(58, 78, 122, 0.4);
+
+  /* Warning: antique gold */
+  --btcpay-warning:        #B8860B;
+  --btcpay-warning-accent: #7A5800;
+  --btcpay-warning-text:   #F9F3E8;
+  --btcpay-warning-shadow: rgba(184, 134, 11, 0.4);
+
+  /* Danger: faded crimson */
+  --btcpay-danger:        #8B1A1A;
+  --btcpay-danger-accent: #5E0E0E;
+  --btcpay-danger-text:   #F9F3E8;
+  --btcpay-danger-shadow: rgba(139, 26, 26, 0.4);
+}
+
+/* ============================================================
+   BODY — aged parchment with subtle texture
+   ============================================================ */
+body {
+  background-color: #F4E4C1;
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 20% 30%, rgba(184,134,11,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(92,51,23,0.05) 0%, transparent 50%);
+  animation: sepia-pulse 10s ease-in-out infinite;
+}
+
+/* ============================================================
+   STORE HEADER — leather-bound tome
+   ============================================================ */
+.store-header,
+header.store-header {
+  background: #2C1A0E !important;
+  border-bottom: 3px double #B8860B !important;
+  box-shadow: 0 4px 15px rgba(44,26,14,0.4) !important;
+}
+
+.store-name {
+  font-family: 'Playfair Display', serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  color: #F4E4C1 !important;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+  letter-spacing: 0.05em;
+  animation: candle-flicker 10s infinite;
+}
+
+/* ============================================================
+   CARDS — book pages
+   ============================================================ */
+.card, .tile.card {
+  background: #F9F3E8 !important;
+  border: 1px solid #D4B880 !important;
+  box-shadow:
+    3px 3px 8px rgba(44,26,14,0.15),
+    inset 0 0 0 1px rgba(184,134,11,0.08) !important;
+  transition: transform 0.4s, box-shadow 0.4s !important;
+  animation: ink-fade-in 0.4s ease-out;
+}
+
+.card:hover, .tile.card:hover {
+  transform: translateY(-3px) rotate(-0.3deg) !important;
+  box-shadow: 5px 5px 15px rgba(44,26,14,0.2) !important;
+  border-color: #B8860B !important;
+  animation: page-turn 3s ease-in-out infinite;
+}
+
+/* ============================================================
+   BUTTONS — bookshelf label style
+   ============================================================ */
+.btn-primary {
+  background: #5C3317 !important;
+  border: 1px solid #B8860B !important;
+  color: #F4E4C1 !important;
+  font-family: 'Playfair Display', serif !important;
+  font-weight: 700 !important;
+  font-style: italic !important;
+  letter-spacing: 0.04em !important;
+  border-radius: 0.2rem !important;
+  padding: 0.65rem 1.8rem !important;
+  box-shadow:
+    2px 2px 0 #2C1A0E,
+    0 4px 12px rgba(44,26,14,0.3) !important;
+  transition: transform 0.2s, box-shadow 0.2s !important;
+}
+
+.btn-primary:hover {
+  background: #7A461E !important;
+  transform: translateY(-2px) !important;
+  box-shadow:
+    3px 3px 0 #2C1A0E,
+    0 6px 18px rgba(44,26,14,0.4) !important;
+}
+
+.btn-primary:active {
+  transform: translateY(1px) !important;
+  box-shadow: 1px 1px 0 #2C1A0E !important;
+}
+
+.btn-secondary {
+  background: #F4E4C1 !important;
+  border: 1px solid #B8860B !important;
+  color: #2C1A0E !important;
+  font-family: 'Lora', serif !important;
+  border-radius: 0.2rem !important;
+  box-shadow: 2px 2px 0 #D4B880 !important;
+}
+
+.btn-secondary:hover {
+  background: #E8D0A0 !important;
+  border-color: #5C3317 !important;
+}
+
+/* ============================================================
+   PROGRESS BAR — ink filling a page
+   ============================================================ */
+.progress {
+  background: #E8D0A0 !important;
+  border: 1px solid #D4B880 !important;
+  border-radius: 0.15rem !important;
+  height: 0.9rem !important;
+  box-shadow: inset 1px 1px 3px rgba(44,26,14,0.2) !important;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, #5C3317, #A0622A) !important;
+  border-radius: 0.15rem !important;
+}
+
+/* ============================================================
+   FORM CONTROLS — quill-pen input fields
+   ============================================================ */
+.form-control, .form-select {
+  background: #F9F3E8 !important;
+  color: #2C1A0E !important;
+  border: 1px solid #D4B880 !important;
+  border-radius: 0.15rem !important;
+  font-family: 'Lora', serif !important;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #B8860B !important;
+  box-shadow: 0 0 0 3px rgba(184,134,11,0.2) !important;
+  background: #FDF8F0 !important;
+}
+
+/* ============================================================
+   OFFCANVAS — reading alcove
+   ============================================================ */
+.offcanvas {
+  background: #F4E4C1 !important;
+  border-left: 3px double #B8860B !important;
+  box-shadow: -8px 0 25px rgba(44,26,14,0.2) !important;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer, .store-footer {
+  border-top: 3px double #B8860B !important;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #E8D0A0; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #5C3317, #B8860B);
+  border-radius: 2px;
+}
+
+::selection {
+  background: #B8860B;
+  color: #F9F3E8;
+}

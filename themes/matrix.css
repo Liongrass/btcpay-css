@@ -1,0 +1,483 @@
+/* =============================================================================
+   THE MATRIX — BTCPay CSS Theme
+   There is no spoon. Wake up. Follow the white rabbit.
+   ============================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap');
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+@keyframes matrix-rain {
+  0%   { transform: translateY(-100%); opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+@keyframes green-pulse {
+  0%, 100% {
+    text-shadow:
+      0 0 4px #00FF41,
+      0 0 10px #00FF41,
+      0 0 20px rgba(0,255,65,0.5);
+  }
+  50% {
+    text-shadow:
+      0 0 8px #00FF41,
+      0 0 20px #00FF41,
+      0 0 40px rgba(0,255,65,0.7);
+  }
+}
+
+@keyframes glitch-h {
+  0%, 95%, 100% { clip-path: none; transform: none; }
+  96% {
+    clip-path: inset(20% 0 70% 0);
+    transform: translate(-4px, 0);
+    color: #00FF41;
+  }
+  97% {
+    clip-path: inset(60% 0 20% 0);
+    transform: translate(4px, 0);
+    color: #39FF14;
+  }
+  98% {
+    clip-path: inset(40% 0 40% 0);
+    transform: translate(-2px, 0);
+  }
+}
+
+@keyframes flicker {
+  0%, 97%, 100% { opacity: 1; }
+  98%            { opacity: 0.7; }
+  99%            { opacity: 0.9; }
+}
+
+@keyframes type-in {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+@keyframes cursor-blink {
+  0%, 100% { border-right-color: #00FF41; }
+  50%       { border-right-color: transparent; }
+}
+
+@keyframes scanline {
+  from { background-position: 0 0; }
+  to   { background-position: 0 100%; }
+}
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES
+   ============================================================ */
+:root {
+  /* Border radius — zero, terminal sharp */
+  --btcpay-border-radius:     0px;
+  --btcpay-border-radius-l:   1px;
+  --btcpay-border-radius-xl:  2px;
+  --btcpay-border-radius-xxl: 3px;
+
+  /* Machine-speed transitions */
+  --btcpay-transition-duration-fast:    .1s;
+  --btcpay-transition-duration-default: .2s;
+  --btcpay-transition-duration-slow:    .3s;
+
+  /* Brand — matrix green */
+  --btcpay-brand-primary:   #00FF41;
+  --btcpay-brand-secondary: #008F11;
+  --btcpay-brand-tertiary:  #00CC33;
+  --btcpay-brand-dark:      #001A00;
+
+  --btcpay-white:     #AAFFCC;
+  --btcpay-white-rgb: 170, 255, 204;
+  --btcpay-black:     #000000;
+  --btcpay-black-rgb: 0, 0, 0;
+
+  /* Neutral — black to matrix green */
+  --btcpay-neutral-light-100: #000000;
+  --btcpay-neutral-light-100-rgb: 0,0,0;
+  --btcpay-neutral-light-200: #001A00;
+  --btcpay-neutral-light-200-rgb: 0,26,0;
+  --btcpay-neutral-light-300: #003300;
+  --btcpay-neutral-light-300-rgb: 0,51,0;
+  --btcpay-neutral-light-400: #005500;
+  --btcpay-neutral-light-400-rgb: 0,85,0;
+  --btcpay-neutral-light-500: #007700;
+  --btcpay-neutral-light-500-rgb: 0,119,0;
+  --btcpay-neutral-light-600: #009900;
+  --btcpay-neutral-light-600-rgb: 0,153,0;
+  --btcpay-neutral-light-700: #00BB00;
+  --btcpay-neutral-light-700-rgb: 0,187,0;
+  --btcpay-neutral-light-800: #00DD00;
+  --btcpay-neutral-light-800-rgb: 0,221,0;
+  --btcpay-neutral-light-900: #00FF41;
+  --btcpay-neutral-light-900-rgb: 0,255,65;
+
+  /* Primary scale — matrix green spectrum */
+  --btcpay-primary-100: #001A00;
+  --btcpay-primary-100-rgb: 0,26,0;
+  --btcpay-primary-200: #003300;
+  --btcpay-primary-200-rgb: 0,51,0;
+  --btcpay-primary-300: #004A00;
+  --btcpay-primary-300-rgb: 0,74,0;
+  --btcpay-primary-400: #006600;
+  --btcpay-primary-400-rgb: 0,102,0;
+  --btcpay-primary-500: #008F11;
+  --btcpay-primary-500-rgb: 0,143,17;
+  --btcpay-primary-600: #00BB22;
+  --btcpay-primary-600-rgb: 0,187,34;
+  --btcpay-primary-700: #00CC33;
+  --btcpay-primary-700-rgb: 0,204,51;
+  --btcpay-primary-800: #00EE3A;
+  --btcpay-primary-800-rgb: 0,238,58;
+  --btcpay-primary-900: #00FF41;
+  --btcpay-primary-900-rgb: 0,255,65;
+  --btcpay-primary-rgb: 0, 255, 65;
+
+  /* Green = bright signal */
+  --btcpay-green-100: #001400;
+  --btcpay-green-100-rgb: 0,20,0;
+  --btcpay-green-500: #39FF14;
+  --btcpay-green-500-rgb: 57,255,20;
+  --btcpay-green-700: #00CC33;
+  --btcpay-green-700-rgb: 0,204,51;
+  --btcpay-green-900: #003B00;
+  --btcpay-green-900-rgb: 0,59,0;
+  --btcpay-green-rgb: 57,255,20;
+
+  /* Blue = dead signal / error */
+  --btcpay-blue-100: #000A14;
+  --btcpay-blue-100-rgb: 0,10,20;
+  --btcpay-blue-500: #0077AA;
+  --btcpay-blue-500-rgb: 0,119,170;
+  --btcpay-blue-700: #005588;
+  --btcpay-blue-700-rgb: 0,85,136;
+  --btcpay-blue-900: #001A2A;
+  --btcpay-blue-900-rgb: 0,26,42;
+  --btcpay-blue-rgb: 0,119,170;
+
+  /* Yellow = warning signal */
+  --btcpay-yellow-100: #141400;
+  --btcpay-yellow-100-rgb: 20,20,0;
+  --btcpay-yellow-500: #AAAA00;
+  --btcpay-yellow-500-rgb: 170,170,0;
+  --btcpay-yellow-700: #888800;
+  --btcpay-yellow-700-rgb: 136,136,0;
+  --btcpay-yellow-900: #333300;
+  --btcpay-yellow-900-rgb: 51,51,0;
+  --btcpay-yellow-rgb: 170,170,0;
+
+  /* Red = system failure */
+  --btcpay-red-100: #0F0000;
+  --btcpay-red-100-rgb: 15,0,0;
+  --btcpay-red-500: #CC0000;
+  --btcpay-red-500-rgb: 204,0,0;
+  --btcpay-red-700: #880000;
+  --btcpay-red-700-rgb: 136,0,0;
+  --btcpay-red-900: #330000;
+  --btcpay-red-900-rgb: 51,0,0;
+  --btcpay-red-rgb: 204,0,0;
+
+  /* Typography */
+  --btcpay-font-family-base:       'Share Tech Mono', 'VT323', monospace;
+  --btcpay-font-family-monospace:  'VT323', 'Share Tech Mono', monospace;
+  --btcpay-font-size-xs:  11px;
+  --btcpay-font-size-s:   13px;
+  --btcpay-font-size-m:   14px;
+  --btcpay-font-size-l:   18px;
+  --btcpay-font-size-xl:  24px;
+  --btcpay-font-size-xxl: 32px;
+  --btcpay-font-weight-normal:   400;
+  --btcpay-font-weight-semibold: 400;
+  --btcpay-font-weight-bold:     700;
+
+  /* Neutral tokens */
+  --btcpay-neutral-100: var(--btcpay-neutral-light-100);
+  --btcpay-neutral-200: var(--btcpay-neutral-light-200);
+  --btcpay-neutral-300: var(--btcpay-neutral-light-300);
+  --btcpay-neutral-400: var(--btcpay-neutral-light-400);
+  --btcpay-neutral-500: var(--btcpay-neutral-light-500);
+  --btcpay-neutral-600: var(--btcpay-neutral-light-600);
+  --btcpay-neutral-700: var(--btcpay-neutral-light-700);
+  --btcpay-neutral-800: var(--btcpay-neutral-light-800);
+  --btcpay-neutral-900: var(--btcpay-neutral-light-900);
+
+  /* Body */
+  --btcpay-body-bg-rgb:       0, 0, 0;
+  --btcpay-body-bg-light:     #001A00;
+  --btcpay-body-bg-medium:    #003300;
+  --btcpay-body-bg-hover:     #001A00;
+  --btcpay-body-text:         #00FF41;
+  --btcpay-body-text-muted:   #008F11;
+  --btcpay-body-text-rgb:     0, 255, 65;
+  --btcpay-body-link:         #39FF14;
+  --btcpay-body-link-rgb:     57, 255, 20;
+  --btcpay-body-link-accent:  #00CC33;
+  --btcpay-body-shadow:       rgba(0, 255, 65, 0.4);
+  --btcpay-body-border-light: #003300;
+  --btcpay-body-border-medium:#005500;
+
+  /* Header */
+  --btcpay-header-bg:          #000000;
+  --btcpay-header-text:        #00FF41;
+  --btcpay-header-link:        #00FF41;
+  --btcpay-header-link-accent: #39FF14;
+  --btcpay-header-link-active: #AAFFCC;
+
+  /* Nav */
+  --btcpay-nav-link:         #008F11;
+  --btcpay-nav-link-active:  #00FF41;
+  --btcpay-nav-border-active:#00FF41;
+
+  /* Footer */
+  --btcpay-footer-bg:          #000000;
+  --btcpay-footer-text:        #005500;
+  --btcpay-footer-link:        #008F11;
+  --btcpay-footer-link-accent: #00CC33;
+
+  /* Form */
+  --btcpay-form-bg:          #000000;
+  --btcpay-form-bg-addon:    #001A00;
+  --btcpay-form-text:        #00FF41;
+  --btcpay-form-text-label:  #00CC33;
+  --btcpay-form-border:      #005500;
+  --btcpay-form-border-hover:#00FF41;
+  --btcpay-form-border-focus:#00FF41;
+  --btcpay-form-shadow-focus: rgba(0, 255, 65, 0.35);
+
+  /* Tiles */
+  --btcpay-bg-tile: #001A00;
+  --btcpay-bg-dark: #000000;
+  --btcpay-pre-bg:  #000000;
+  --btcpay-pre-text:#00FF41;
+
+  /* Primary: matrix green */
+  --btcpay-primary:            #00FF41;
+  --btcpay-primary-accent:     #00CC33;
+  --btcpay-primary-text:       #000000;
+  --btcpay-primary-text-hover: #000000;
+  --btcpay-primary-bg-hover:   #00DD38;
+  --btcpay-primary-bg-active:  #00BB2E;
+  --btcpay-primary-border:     #00FF41;
+  --btcpay-primary-shadow:     rgba(0, 255, 65, 0.5);
+
+  /* Secondary: dark terminal */
+  --btcpay-secondary:            #001A00;
+  --btcpay-secondary-text:       #00FF41;
+  --btcpay-secondary-text-hover: #39FF14;
+  --btcpay-secondary-border:     #005500;
+  --btcpay-secondary-shadow:     rgba(0, 255, 65, 0.2);
+
+  /* Success */
+  --btcpay-success:        #39FF14;
+  --btcpay-success-accent: #00CC33;
+  --btcpay-success-text:   #000000;
+  --btcpay-success-shadow: rgba(57, 255, 20, 0.4);
+
+  /* Info */
+  --btcpay-info:        #0077AA;
+  --btcpay-info-accent: #005588;
+  --btcpay-info-text:   #00FF41;
+  --btcpay-info-shadow: rgba(0, 119, 170, 0.4);
+
+  /* Warning */
+  --btcpay-warning:        #AAAA00;
+  --btcpay-warning-accent: #888800;
+  --btcpay-warning-text:   #000000;
+  --btcpay-warning-shadow: rgba(170, 170, 0, 0.4);
+
+  /* Danger */
+  --btcpay-danger:        #CC0000;
+  --btcpay-danger-accent: #880000;
+  --btcpay-danger-text:   #00FF41;
+  --btcpay-danger-shadow: rgba(204, 0, 0, 0.5);
+}
+
+/* ============================================================
+   BODY — black terminal with scanlines
+   ============================================================ */
+body {
+  background-color: #000000;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 255, 65, 0.012) 2px,
+      rgba(0, 255, 65, 0.012) 3px
+    );
+  animation: flicker 10s infinite;
+}
+
+/* Scanline overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 4px,
+    rgba(0, 0, 0, 0.08) 4px,
+    rgba(0, 0, 0, 0.08) 5px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ============================================================
+   STORE HEADER — terminal top bar
+   ============================================================ */
+.store-header,
+header.store-header {
+  background: #000000 !important;
+  border-bottom: 1px solid #00FF41 !important;
+  box-shadow: 0 2px 20px rgba(0,255,65,0.2) !important;
+}
+
+.store-name {
+  font-family: 'VT323', monospace !important;
+  font-size: 2.2rem !important;
+  color: #00FF41 !important;
+  animation: green-pulse 3s ease-in-out infinite, glitch-h 7s infinite;
+  letter-spacing: 0.1em;
+}
+
+/* ============================================================
+   CARDS — terminal windows
+   ============================================================ */
+.card, .tile.card {
+  background: #001A00 !important;
+  border: 1px solid #005500 !important;
+  box-shadow: 0 0 10px rgba(0,255,65,0.1) !important;
+  transition: border-color 0.15s, box-shadow 0.15s !important;
+}
+
+.card:hover, .tile.card:hover {
+  border-color: #00FF41 !important;
+  box-shadow: 0 0 20px rgba(0,255,65,0.2) !important;
+}
+
+/* Card header — fake terminal title bar */
+.card-header {
+  background: #003300 !important;
+  border-bottom: 1px solid #005500 !important;
+  font-family: 'Share Tech Mono', monospace !important;
+}
+
+/* ============================================================
+   BUTTONS — terminal commands
+   ============================================================ */
+.btn-primary {
+  background: #000000 !important;
+  border: 1px solid #00FF41 !important;
+  color: #00FF41 !important;
+  font-family: 'Share Tech Mono', monospace !important;
+  font-size: 0.9em !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.12em !important;
+  border-radius: 0 !important;
+  padding: 0.6rem 1.6rem !important;
+  box-shadow: 0 0 10px rgba(0,255,65,0.3), inset 0 0 10px rgba(0,255,65,0.05) !important;
+  animation: green-pulse 2s ease-in-out infinite;
+  transition: background 0.15s, color 0.15s !important;
+}
+
+.btn-primary:hover {
+  background: #00FF41 !important;
+  color: #000000 !important;
+  box-shadow: 0 0 20px rgba(0,255,65,0.5) !important;
+}
+
+.btn-primary:active {
+  background: #00CC33 !important;
+  color: #000000 !important;
+}
+
+.btn-secondary {
+  background: transparent !important;
+  border: 1px solid #005500 !important;
+  color: #00CC33 !important;
+  font-family: 'Share Tech Mono', monospace !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.1em !important;
+  border-radius: 0 !important;
+}
+
+.btn-secondary:hover {
+  border-color: #00CC33 !important;
+  color: #00FF41 !important;
+  box-shadow: 0 0 8px rgba(0,255,65,0.2) !important;
+}
+
+/* ============================================================
+   PROGRESS BAR — loading sequence
+   ============================================================ */
+.progress {
+  background: #001A00 !important;
+  border: 1px solid #005500 !important;
+  border-radius: 0 !important;
+  height: 1rem !important;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, #005500, #00FF41) !important;
+  border-radius: 0 !important;
+  animation: green-pulse 2s ease-in-out infinite;
+}
+
+/* ============================================================
+   FORM CONTROLS — terminal input
+   ============================================================ */
+.form-control, .form-select {
+  background: #000000 !important;
+  color: #00FF41 !important;
+  border: 1px solid #005500 !important;
+  border-radius: 0 !important;
+  font-family: 'Share Tech Mono', monospace !important;
+  caret-color: #00FF41;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #00FF41 !important;
+  box-shadow: 0 0 0 2px rgba(0,255,65,0.3), 0 0 15px rgba(0,255,65,0.15) !important;
+  animation: cursor-blink 1s step-end infinite;
+}
+
+::placeholder { color: #005500 !important; }
+
+/* ============================================================
+   OFFCANVAS — side terminal
+   ============================================================ */
+.offcanvas {
+  background: #000000 !important;
+  border-left: 2px solid #00FF41 !important;
+  box-shadow: -10px 0 30px rgba(0,255,65,0.15) !important;
+}
+
+/* ============================================================
+   BADGE — system tag
+   ============================================================ */
+.badge {
+  border-radius: 0 !important;
+  font-family: 'Share Tech Mono', monospace !important;
+  text-transform: uppercase !important;
+}
+
+/* ============================================================
+   SCROLLBAR — data stream
+   ============================================================ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #000000; }
+::-webkit-scrollbar-thumb {
+  background: #00FF41;
+  box-shadow: 0 0 6px rgba(0,255,65,0.4);
+}
+
+::selection {
+  background: #00FF41;
+  color: #000000;
+}

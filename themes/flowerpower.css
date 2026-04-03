@@ -1,0 +1,394 @@
+/* =============================================================================
+   FLOWER POWER — BTCPay CSS Theme
+   Peace, love & psychedelic vibes. Groovy 1960s hippie aesthetic.
+   ============================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap');
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+@keyframes spin-flower {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes psychedelic-bg {
+  0%   { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+@keyframes bounce-in {
+  0%   { transform: scale(0.8); }
+  60%  { transform: scale(1.08); }
+  80%  { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+@keyframes rainbow-border {
+  0%   { border-color: #FF6B9D; }
+  16%  { border-color: #FF9A56; }
+  33%  { border-color: #FFD93D; }
+  50%  { border-color: #6BCB77; }
+  66%  { border-color: #4D96FF; }
+  83%  { border-color: #9B59B6; }
+  100% { border-color: #FF6B9D; }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-2deg); }
+  50%       { transform: rotate(2deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES
+   ============================================================ */
+:root {
+  /* Border radius — everything is round & friendly */
+  --btcpay-border-radius:     1rem;
+  --btcpay-border-radius-l:   1.5rem;
+  --btcpay-border-radius-xl:  2rem;
+  --btcpay-border-radius-xxl: 3rem;
+
+  /* Slower, groovy transitions */
+  --btcpay-transition-duration-fast:    .3s;
+  --btcpay-transition-duration-default: .5s;
+  --btcpay-transition-duration-slow:    .8s;
+
+  /* Brand */
+  --btcpay-brand-primary:   #FF6B9D;
+  --btcpay-brand-secondary: #FFD93D;
+  --btcpay-brand-tertiary:  #9B59B6;
+  --btcpay-brand-dark:      #4A0072;
+
+  --btcpay-white:     #FFFEF0;
+  --btcpay-white-rgb: 255, 254, 240;
+
+  /* Neutral scale — warm, peachy */
+  --btcpay-neutral-light-100: #FFF8F0;
+  --btcpay-neutral-light-100-rgb: 255,248,240;
+  --btcpay-neutral-light-200: #FFE8D6;
+  --btcpay-neutral-light-200-rgb: 255,232,214;
+  --btcpay-neutral-light-300: #FFD0B5;
+  --btcpay-neutral-light-300-rgb: 255,208,181;
+  --btcpay-neutral-light-400: #FFBB94;
+  --btcpay-neutral-light-400-rgb: 255,187,148;
+  --btcpay-neutral-light-500: #E89070;
+  --btcpay-neutral-light-500-rgb: 232,144,112;
+  --btcpay-neutral-light-600: #C06848;
+  --btcpay-neutral-light-600-rgb: 192,104,72;
+  --btcpay-neutral-light-700: #8A4030;
+  --btcpay-neutral-light-700-rgb: 138,64,48;
+  --btcpay-neutral-light-800: #5C2418;
+  --btcpay-neutral-light-800-rgb: 92,36,24;
+  --btcpay-neutral-light-900: #3A1008;
+  --btcpay-neutral-light-900-rgb: 58,16,8;
+
+  /* Primary scale — hot pink */
+  --btcpay-primary-100: #FFE4F0;
+  --btcpay-primary-100-rgb: 255,228,240;
+  --btcpay-primary-200: #FFC0DC;
+  --btcpay-primary-200-rgb: 255,192,220;
+  --btcpay-primary-300: #FF99C8;
+  --btcpay-primary-300-rgb: 255,153,200;
+  --btcpay-primary-400: #FF80BE;
+  --btcpay-primary-400-rgb: 255,128,190;
+  --btcpay-primary-500: #FF6B9D;
+  --btcpay-primary-500-rgb: 255,107,157;
+  --btcpay-primary-600: #E84FA0;
+  --btcpay-primary-600-rgb: 232,79,160;
+  --btcpay-primary-700: #CC338C;
+  --btcpay-primary-700-rgb: 204,51,140;
+  --btcpay-primary-800: #B01878;
+  --btcpay-primary-800-rgb: 176,24,120;
+  --btcpay-primary-900: #940064;
+  --btcpay-primary-900-rgb: 148,0,100;
+  --btcpay-primary-rgb: 255, 107, 157;
+
+  /* Green scale — groovy lime */
+  --btcpay-green-100: #EDFFD6;
+  --btcpay-green-100-rgb: 237,255,214;
+  --btcpay-green-500: #6BCB77;
+  --btcpay-green-500-rgb: 107,203,119;
+  --btcpay-green-700: #3A9945;
+  --btcpay-green-700-rgb: 58,153,69;
+  --btcpay-green-900: #1A5521;
+  --btcpay-green-900-rgb: 26,85,33;
+  --btcpay-green-rgb: 107,203,119;
+
+  /* Blue scale — sky blue */
+  --btcpay-blue-100: #DDEEFF;
+  --btcpay-blue-100-rgb: 221,238,255;
+  --btcpay-blue-500: #4D96FF;
+  --btcpay-blue-500-rgb: 77,150,255;
+  --btcpay-blue-700: #1A66DD;
+  --btcpay-blue-700-rgb: 26,102,221;
+  --btcpay-blue-900: #003399;
+  --btcpay-blue-900-rgb: 0,51,153;
+  --btcpay-blue-rgb: 77,150,255;
+
+  /* Yellow scale — sunflower */
+  --btcpay-yellow-100: #FFFACC;
+  --btcpay-yellow-100-rgb: 255,250,204;
+  --btcpay-yellow-500: #FFD93D;
+  --btcpay-yellow-500-rgb: 255,217,61;
+  --btcpay-yellow-700: #CC9900;
+  --btcpay-yellow-700-rgb: 204,153,0;
+  --btcpay-yellow-900: #664400;
+  --btcpay-yellow-900-rgb: 102,68,0;
+  --btcpay-yellow-rgb: 255,217,61;
+
+  /* Red scale — tomato */
+  --btcpay-red-100: #FFE4E4;
+  --btcpay-red-100-rgb: 255,228,228;
+  --btcpay-red-500: #FF5252;
+  --btcpay-red-500-rgb: 255,82,82;
+  --btcpay-red-700: #CC0000;
+  --btcpay-red-700-rgb: 204,0,0;
+  --btcpay-red-900: #660000;
+  --btcpay-red-900-rgb: 102,0,0;
+  --btcpay-red-rgb: 255,82,82;
+
+  /* Typography */
+  --btcpay-font-family-base:      'Fredoka One', 'Pacifico', cursive;
+  --btcpay-font-family-monospace: 'Nunito', sans-serif;
+  --btcpay-font-size-m:   15px;
+  --btcpay-font-size-l:   22px;
+  --btcpay-font-size-xl:  30px;
+  --btcpay-font-size-xxl: 42px;
+  --btcpay-font-weight-normal:   400;
+  --btcpay-font-weight-semibold: 600;
+  --btcpay-font-weight-bold:     700;
+
+  /* Neutral tokens */
+  --btcpay-neutral-100: var(--btcpay-neutral-light-100);
+  --btcpay-neutral-200: var(--btcpay-neutral-light-200);
+  --btcpay-neutral-300: var(--btcpay-neutral-light-300);
+  --btcpay-neutral-400: var(--btcpay-neutral-light-400);
+  --btcpay-neutral-500: var(--btcpay-neutral-light-500);
+  --btcpay-neutral-600: var(--btcpay-neutral-light-600);
+  --btcpay-neutral-700: var(--btcpay-neutral-light-700);
+  --btcpay-neutral-800: var(--btcpay-neutral-light-800);
+  --btcpay-neutral-900: var(--btcpay-neutral-light-900);
+
+  /* Body */
+  --btcpay-body-bg-rgb:     255, 248, 230;
+  --btcpay-body-bg-light:   #FFF8E6;
+  --btcpay-body-bg-medium:  #FFE8D6;
+  --btcpay-body-bg-hover:   #FFF0E0;
+  --btcpay-body-text:       #3A1008;
+  --btcpay-body-text-muted: #C06848;
+  --btcpay-body-text-rgb:   58, 16, 8;
+  --btcpay-body-link:       #9B59B6;
+  --btcpay-body-link-rgb:   155, 89, 182;
+  --btcpay-body-link-accent:#7D3C98;
+  --btcpay-body-shadow:     rgba(255, 107, 157, 0.35);
+  --btcpay-body-border-light: #FFD0B5;
+  --btcpay-body-border-medium:#FFBB94;
+
+  /* Header */
+  --btcpay-header-bg:          #FF6B9D;
+  --btcpay-header-text:        #FFFEF0;
+  --btcpay-header-link:        #FFFEF0;
+  --btcpay-header-link-accent: #FFD93D;
+  --btcpay-header-link-active: #FFD93D;
+
+  /* Nav */
+  --btcpay-nav-link:        #C06848;
+  --btcpay-nav-link-accent: #8A4030;
+  --btcpay-nav-link-active: #FF6B9D;
+  --btcpay-nav-border-active: #FF6B9D;
+
+  /* Footer */
+  --btcpay-footer-bg:         #FFE8D6;
+  --btcpay-footer-text:       #C06848;
+  --btcpay-footer-link:       #C06848;
+  --btcpay-footer-link-accent:#8A4030;
+
+  /* Form */
+  --btcpay-form-bg:          #FFFEF0;
+  --btcpay-form-bg-addon:    #FFE8D6;
+  --btcpay-form-text:        #3A1008;
+  --btcpay-form-text-label:  #8A4030;
+  --btcpay-form-border:      #FFBB94;
+  --btcpay-form-border-hover:#FF6B9D;
+  --btcpay-form-border-focus:#FF6B9D;
+  --btcpay-form-shadow-focus: rgba(255, 107, 157, 0.35);
+
+  /* Tiles */
+  --btcpay-bg-tile: #FFFEF0;
+  --btcpay-bg-dark: #9B59B6;
+
+  /* Primary: hot pink */
+  --btcpay-primary:             #FF6B9D;
+  --btcpay-primary-accent:      #CC338C;
+  --btcpay-primary-text:        #FFFEF0;
+  --btcpay-primary-text-hover:  #FFFEF0;
+  --btcpay-primary-bg-hover:    #E84FA0;
+  --btcpay-primary-bg-active:   #CC338C;
+  --btcpay-primary-border:      #FF6B9D;
+  --btcpay-primary-shadow:      rgba(255, 107, 157, 0.5);
+
+  /* Secondary: sunny yellow */
+  --btcpay-secondary:             #FFD93D;
+  --btcpay-secondary-text:        #3A1008;
+  --btcpay-secondary-text-hover:  #3A1008;
+  --btcpay-secondary-border:      #FFD93D;
+  --btcpay-secondary-shadow:      rgba(255, 217, 61, 0.5);
+
+  /* Success: groovy green */
+  --btcpay-success:        #6BCB77;
+  --btcpay-success-accent: #3A9945;
+  --btcpay-success-text:   #FFFEF0;
+  --btcpay-success-shadow: rgba(107, 203, 119, 0.4);
+
+  /* Info: sky blue */
+  --btcpay-info:        #4D96FF;
+  --btcpay-info-accent: #1A66DD;
+  --btcpay-info-text:   #FFFEF0;
+  --btcpay-info-shadow: rgba(77, 150, 255, 0.4);
+
+  /* Warning: sunflower */
+  --btcpay-warning:        #FFD93D;
+  --btcpay-warning-accent: #CC9900;
+  --btcpay-warning-text:   #3A1008;
+  --btcpay-warning-shadow: rgba(255, 217, 61, 0.4);
+
+  /* Danger: tomato */
+  --btcpay-danger:        #FF5252;
+  --btcpay-danger-accent: #CC0000;
+  --btcpay-danger-text:   #FFFEF0;
+  --btcpay-danger-shadow: rgba(255, 82, 82, 0.4);
+}
+
+/* ============================================================
+   BODY — warm sunshine background
+   ============================================================ */
+body {
+  background-color: #FFF8E6;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(255,107,157,0.12) 0%, transparent 40%),
+    radial-gradient(circle at 85% 70%, rgba(255,217,61,0.15) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(107,203,119,0.08) 0%, transparent 60%);
+}
+
+/* ============================================================
+   STORE HEADER — groovy gradient
+   ============================================================ */
+.store-header,
+header.store-header {
+  background: linear-gradient(135deg, #FF6B9D 0%, #FF9A56 50%, #FFD93D 100%) !important;
+  border-bottom: none !important;
+  box-shadow: 0 4px 20px rgba(255,107,157,0.3) !important;
+}
+
+.store-name {
+  font-family: 'Pacifico', cursive !important;
+  color: #FFFEF0 !important;
+  text-shadow: 2px 2px 0 rgba(155,89,182,0.4);
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ============================================================
+   BUTTONS — big & bubbly
+   ============================================================ */
+.btn-primary {
+  background: linear-gradient(135deg, #FF6B9D, #FF9A56) !important;
+  border: 3px solid #FFFEF0 !important;
+  color: #FFFEF0 !important;
+  font-family: 'Fredoka One', cursive !important;
+  font-size: 1.1em !important;
+  border-radius: 2rem !important;
+  padding: 0.65rem 1.8rem !important;
+  box-shadow: 4px 4px 0 rgba(155,89,182,0.35) !important;
+  transition: transform 0.2s, box-shadow 0.2s !important;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.04) !important;
+  box-shadow: 6px 6px 0 rgba(155,89,182,0.5) !important;
+  animation: wiggle 0.5s ease-in-out;
+}
+
+.btn-primary:active {
+  transform: translateY(1px) !important;
+  box-shadow: 2px 2px 0 rgba(155,89,182,0.3) !important;
+}
+
+.btn-secondary {
+  background: #FFD93D !important;
+  border: 3px solid #FF6B9D !important;
+  color: #3A1008 !important;
+  font-family: 'Fredoka One', cursive !important;
+  border-radius: 2rem !important;
+  animation: rainbow-border 4s linear infinite;
+  transition: transform 0.2s !important;
+}
+
+.btn-secondary:hover {
+  transform: scale(1.05) !important;
+}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card, .tile.card {
+  border-radius: 1.5rem !important;
+  border: 2px solid #FFD0B5 !important;
+  box-shadow: 4px 4px 0 rgba(255,107,157,0.15) !important;
+  transition: transform 0.25s, box-shadow 0.25s !important;
+}
+
+.card:hover, .tile.card:hover {
+  transform: translateY(-4px) rotate(0.5deg) !important;
+  box-shadow: 8px 8px 0 rgba(255,107,157,0.25) !important;
+}
+
+/* ============================================================
+   PROGRESS BAR (crowdfund) — rainbow fill
+   ============================================================ */
+.progress {
+  border-radius: 2rem !important;
+  height: 1.2rem !important;
+  background: #FFE8D6 !important;
+  border: 2px solid #FFBB94 !important;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, #FF6B9D, #FFD93D, #6BCB77, #4D96FF, #9B59B6) !important;
+  border-radius: 2rem !important;
+  animation: psychedelic-bg 5s linear infinite;
+}
+
+/* ============================================================
+   OFFCANVAS — flower-power panel
+   ============================================================ */
+.offcanvas {
+  background: linear-gradient(180deg, #FFF8E6, #FFE8D6) !important;
+  border-left: 3px solid #FF6B9D !important;
+}
+
+/* ============================================================
+   BADGES — round & colorful
+   ============================================================ */
+.badge {
+  border-radius: 2rem !important;
+  font-family: 'Fredoka One', cursive !important;
+}
+
+/* ============================================================
+   SCROLLBAR — groovy pink
+   ============================================================ */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #FFE8D6; border-radius: 1rem; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #FF6B9D, #9B59B6); border-radius: 1rem; }
+
+::selection {
+  background: #FF6B9D;
+  color: #FFFEF0;
+}

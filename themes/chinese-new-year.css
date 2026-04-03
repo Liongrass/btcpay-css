@@ -1,0 +1,413 @@
+/* =============================================================================
+   CHINESE NEW YEAR — BTCPay CSS Theme
+   Gong Xi Fa Cai! Red lanterns, golden dragons, and festive fireworks.
+   ============================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;700;900&display=swap');
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+@keyframes firework-burst {
+  0%   { transform: scale(0) rotate(0deg); opacity: 1; }
+  100% { transform: scale(1.5) rotate(30deg); opacity: 0; }
+}
+
+@keyframes lantern-sway {
+  0%, 100% { transform: rotate(-4deg) translateY(0px); }
+  50%       { transform: rotate(4deg) translateY(-3px); }
+}
+
+@keyframes gold-shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes celebration-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(204,0,0,0.4), 0 0 20px rgba(255,215,0,0.2); }
+  50%       { box-shadow: 0 0 20px rgba(204,0,0,0.7), 0 0 40px rgba(255,215,0,0.4); }
+}
+
+@keyframes confetti-fall {
+  0%   { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes dragon-wave {
+  0%, 100% { letter-spacing: 0.05em; }
+  50%       { letter-spacing: 0.12em; }
+}
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES
+   ============================================================ */
+:root {
+  /* Border radius — auspicious round shapes */
+  --btcpay-border-radius:     .35rem;
+  --btcpay-border-radius-l:   .75rem;
+  --btcpay-border-radius-xl:  1.5rem;
+  --btcpay-border-radius-xxl: 2.5rem;
+
+  /* Transitions */
+  --btcpay-transition-duration-fast:    .2s;
+  --btcpay-transition-duration-default: .35s;
+  --btcpay-transition-duration-slow:    .6s;
+
+  /* Brand — red & gold */
+  --btcpay-brand-primary:   #CC0000;
+  --btcpay-brand-secondary: #FFD700;
+  --btcpay-brand-tertiary:  #AA0000;
+  --btcpay-brand-dark:      #1A0000;
+
+  --btcpay-white:     #FFF8E8;
+  --btcpay-white-rgb: 255, 248, 232;
+  --btcpay-black:     #0D0000;
+  --btcpay-black-rgb: 13, 0, 0;
+
+  /* Neutral — rich dark reds to warm cream */
+  --btcpay-neutral-light-100: #FFF8E8;
+  --btcpay-neutral-light-100-rgb: 255,248,232;
+  --btcpay-neutral-light-200: #FFE8C8;
+  --btcpay-neutral-light-200-rgb: 255,232,200;
+  --btcpay-neutral-light-300: #FFCCA0;
+  --btcpay-neutral-light-300-rgb: 255,204,160;
+  --btcpay-neutral-light-400: #FFAA70;
+  --btcpay-neutral-light-400-rgb: 255,170,112;
+  --btcpay-neutral-light-500: #CC6633;
+  --btcpay-neutral-light-500-rgb: 204,102,51;
+  --btcpay-neutral-light-600: #993311;
+  --btcpay-neutral-light-600-rgb: 153,51,17;
+  --btcpay-neutral-light-700: #6A1F08;
+  --btcpay-neutral-light-700-rgb: 106,31,8;
+  --btcpay-neutral-light-800: #3D0E02;
+  --btcpay-neutral-light-800-rgb: 61,14,2;
+  --btcpay-neutral-light-900: #1A0000;
+  --btcpay-neutral-light-900-rgb: 26,0,0;
+
+  /* Primary scale — Chinese red */
+  --btcpay-primary-100: #FFE5E5;
+  --btcpay-primary-100-rgb: 255,229,229;
+  --btcpay-primary-200: #FFBFBF;
+  --btcpay-primary-200-rgb: 255,191,191;
+  --btcpay-primary-300: #FF8080;
+  --btcpay-primary-300-rgb: 255,128,128;
+  --btcpay-primary-400: #FF4040;
+  --btcpay-primary-400-rgb: 255,64,64;
+  --btcpay-primary-500: #CC0000;
+  --btcpay-primary-500-rgb: 204,0,0;
+  --btcpay-primary-600: #B30000;
+  --btcpay-primary-600-rgb: 179,0,0;
+  --btcpay-primary-700: #990000;
+  --btcpay-primary-700-rgb: 153,0,0;
+  --btcpay-primary-800: #800000;
+  --btcpay-primary-800-rgb: 128,0,0;
+  --btcpay-primary-900: #660000;
+  --btcpay-primary-900-rgb: 102,0,0;
+  --btcpay-primary-rgb: 204, 0, 0;
+
+  /* Green = jade */
+  --btcpay-green-100: #E8F5E9;
+  --btcpay-green-100-rgb: 232,245,233;
+  --btcpay-green-500: #00897B;
+  --btcpay-green-500-rgb: 0,137,123;
+  --btcpay-green-700: #00574B;
+  --btcpay-green-700-rgb: 0,87,75;
+  --btcpay-green-900: #00332A;
+  --btcpay-green-900-rgb: 0,51,42;
+  --btcpay-green-rgb: 0,137,123;
+
+  /* Blue = imperial blue */
+  --btcpay-blue-100: #E8EEF8;
+  --btcpay-blue-100-rgb: 232,238,248;
+  --btcpay-blue-500: #1A3A8A;
+  --btcpay-blue-500-rgb: 26,58,138;
+  --btcpay-blue-700: #0E2260;
+  --btcpay-blue-700-rgb: 14,34,96;
+  --btcpay-blue-900: #060E38;
+  --btcpay-blue-900-rgb: 6,14,56;
+  --btcpay-blue-rgb: 26,58,138;
+
+  /* Yellow = pure gold */
+  --btcpay-yellow-100: #FFFDE0;
+  --btcpay-yellow-100-rgb: 255,253,224;
+  --btcpay-yellow-500: #FFD700;
+  --btcpay-yellow-500-rgb: 255,215,0;
+  --btcpay-yellow-700: #CC9900;
+  --btcpay-yellow-700-rgb: 204,153,0;
+  --btcpay-yellow-900: #664400;
+  --btcpay-yellow-900-rgb: 102,68,0;
+  --btcpay-yellow-rgb: 255,215,0;
+
+  /* Red scale */
+  --btcpay-red-100: #FFE5E5;
+  --btcpay-red-100-rgb: 255,229,229;
+  --btcpay-red-500: #CC0000;
+  --btcpay-red-500-rgb: 204,0,0;
+  --btcpay-red-700: #990000;
+  --btcpay-red-700-rgb: 153,0,0;
+  --btcpay-red-900: #660000;
+  --btcpay-red-900-rgb: 102,0,0;
+  --btcpay-red-rgb: 204,0,0;
+
+  /* Typography */
+  --btcpay-font-family-base:      'Noto Serif SC', 'ZCOOL XiaoWei', serif;
+  --btcpay-font-family-monospace: 'Courier New', monospace;
+  --btcpay-font-size-m:   15px;
+  --btcpay-font-size-l:   22px;
+  --btcpay-font-size-xl:  30px;
+  --btcpay-font-size-xxl: 42px;
+  --btcpay-font-weight-normal:   400;
+  --btcpay-font-weight-semibold: 700;
+  --btcpay-font-weight-bold:     900;
+
+  /* Neutral tokens */
+  --btcpay-neutral-100: var(--btcpay-neutral-light-100);
+  --btcpay-neutral-200: var(--btcpay-neutral-light-200);
+  --btcpay-neutral-300: var(--btcpay-neutral-light-300);
+  --btcpay-neutral-400: var(--btcpay-neutral-light-400);
+  --btcpay-neutral-500: var(--btcpay-neutral-light-500);
+  --btcpay-neutral-600: var(--btcpay-neutral-light-600);
+  --btcpay-neutral-700: var(--btcpay-neutral-light-700);
+  --btcpay-neutral-800: var(--btcpay-neutral-light-800);
+  --btcpay-neutral-900: var(--btcpay-neutral-light-900);
+
+  /* Body */
+  --btcpay-body-bg-rgb:       26, 0, 0;
+  --btcpay-body-bg-light:     #2A0000;
+  --btcpay-body-bg-medium:    #3D0000;
+  --btcpay-body-bg-hover:     #220000;
+  --btcpay-body-text:         #FFE8C8;
+  --btcpay-body-text-muted:   #CC6633;
+  --btcpay-body-text-rgb:     255, 232, 200;
+  --btcpay-body-link:         #FFD700;
+  --btcpay-body-link-rgb:     255, 215, 0;
+  --btcpay-body-link-accent:  #CC9900;
+  --btcpay-body-shadow:       rgba(204, 0, 0, 0.5);
+  --btcpay-body-border-light: #3D0E02;
+  --btcpay-body-border-medium:#6A1F08;
+
+  /* Header */
+  --btcpay-header-bg:           #0D0000;
+  --btcpay-header-text:         #FFD700;
+  --btcpay-header-link:         #FFD700;
+  --btcpay-header-link-accent:  #FF8080;
+  --btcpay-header-link-active:  #FF4040;
+
+  /* Nav */
+  --btcpay-nav-link:         #CC6633;
+  --btcpay-nav-link-active:  #FFD700;
+  --btcpay-nav-border-active:#FFD700;
+
+  /* Footer */
+  --btcpay-footer-bg:          #0D0000;
+  --btcpay-footer-text:        #993311;
+  --btcpay-footer-link:        #CC6633;
+  --btcpay-footer-link-accent: #FFD700;
+
+  /* Form */
+  --btcpay-form-bg:          #2A0000;
+  --btcpay-form-bg-addon:    #3D0E02;
+  --btcpay-form-text:        #FFE8C8;
+  --btcpay-form-text-label:  #CC6633;
+  --btcpay-form-border:      #6A1F08;
+  --btcpay-form-border-hover:#CC0000;
+  --btcpay-form-border-focus:#FFD700;
+  --btcpay-form-shadow-focus: rgba(255, 215, 0, 0.35);
+
+  /* Tiles */
+  --btcpay-bg-tile: #2A0000;
+  --btcpay-bg-dark: #0D0000;
+  --btcpay-pre-bg:  #0D0000;
+  --btcpay-pre-text:#FFD700;
+
+  /* Primary: red */
+  --btcpay-primary:            #CC0000;
+  --btcpay-primary-accent:     #990000;
+  --btcpay-primary-text:       #FFD700;
+  --btcpay-primary-text-hover: #FFD700;
+  --btcpay-primary-bg-hover:   #AA0000;
+  --btcpay-primary-bg-active:  #880000;
+  --btcpay-primary-border:     #CC0000;
+  --btcpay-primary-shadow:     rgba(204, 0, 0, 0.55);
+
+  /* Secondary: gold */
+  --btcpay-secondary:            #2A0000;
+  --btcpay-secondary-text:       #FFD700;
+  --btcpay-secondary-text-hover: #FFE866;
+  --btcpay-secondary-border:     #FFD700;
+  --btcpay-secondary-shadow:     rgba(255, 215, 0, 0.5);
+
+  /* Success: jade */
+  --btcpay-success:        #00897B;
+  --btcpay-success-accent: #00574B;
+  --btcpay-success-text:   #FFF8E8;
+  --btcpay-success-shadow: rgba(0, 137, 123, 0.4);
+
+  /* Info: imperial blue */
+  --btcpay-info:        #1A3A8A;
+  --btcpay-info-accent: #0E2260;
+  --btcpay-info-text:   #FFF8E8;
+  --btcpay-info-shadow: rgba(26, 58, 138, 0.4);
+
+  /* Warning: gold */
+  --btcpay-warning:        #FFD700;
+  --btcpay-warning-accent: #CC9900;
+  --btcpay-warning-text:   #1A0000;
+  --btcpay-warning-shadow: rgba(255, 215, 0, 0.4);
+
+  /* Danger: bright red */
+  --btcpay-danger:        #FF4040;
+  --btcpay-danger-accent: #CC0000;
+  --btcpay-danger-text:   #FFF8E8;
+  --btcpay-danger-shadow: rgba(255, 64, 64, 0.4);
+}
+
+/* ============================================================
+   BODY — deep red with subtle pattern
+   ============================================================ */
+body {
+  background-color: #1A0000;
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(204,0,0,0.15) 0%, transparent 30%),
+    radial-gradient(circle at 90% 90%, rgba(204,0,0,0.1) 0%, transparent 30%),
+    radial-gradient(circle at 50% 50%, rgba(255,215,0,0.04) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23FFD700' fill-opacity='0.03'%3E%3Ccircle cx='40' cy='40' r='35'/%3E%3Ccircle cx='40' cy='40' r='25'/%3E%3Ccircle cx='40' cy='40' r='15'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   STORE HEADER — festive banner
+   ============================================================ */
+.store-header,
+header.store-header {
+  background: linear-gradient(135deg, #0D0000 0%, #1A0000 50%, #0D0000 100%) !important;
+  border-bottom: 3px solid #FFD700 !important;
+  box-shadow: 0 4px 20px rgba(204,0,0,0.4), 0 0 0 1px rgba(255,215,0,0.1) !important;
+}
+
+.store-name {
+  font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif !important;
+  font-weight: 900 !important;
+  color: #FFD700 !important;
+  text-shadow: 0 0 10px rgba(255,215,0,0.5), 2px 2px 0 rgba(204,0,0,0.6);
+  animation: dragon-wave 4s ease-in-out infinite, lantern-sway 6s ease-in-out infinite;
+  font-size: 2rem !important;
+}
+
+/* ============================================================
+   CARDS — lantern-style
+   ============================================================ */
+.card, .tile.card {
+  background: #2A0000 !important;
+  border: 1px solid #6A1F08 !important;
+  box-shadow: 0 4px 15px rgba(204,0,0,0.2) !important;
+  transition: transform 0.3s, box-shadow 0.3s !important;
+}
+
+.card:hover, .tile.card:hover {
+  transform: translateY(-4px) !important;
+  border-color: #FFD700 !important;
+  box-shadow: 0 8px 25px rgba(204,0,0,0.3), 0 0 15px rgba(255,215,0,0.2) !important;
+}
+
+/* ============================================================
+   BUTTONS — imperial style
+   ============================================================ */
+.btn-primary {
+  background: linear-gradient(135deg, #CC0000 0%, #FF2020 50%, #CC0000 100%) !important;
+  background-size: 200% auto !important;
+  border: 2px solid #FFD700 !important;
+  color: #FFD700 !important;
+  font-family: 'Noto Serif SC', serif !important;
+  font-weight: 700 !important;
+  font-size: 1.05em !important;
+  letter-spacing: 0.06em !important;
+  border-radius: 0.5rem !important;
+  padding: 0.65rem 1.8rem !important;
+  box-shadow: 0 3px 10px rgba(204,0,0,0.4), inset 0 1px 0 rgba(255,215,0,0.2) !important;
+  animation: celebration-pulse 2.5s ease-in-out infinite;
+  transition: background-position 0.4s, transform 0.2s !important;
+}
+
+.btn-primary:hover {
+  background-position: right center !important;
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 0 6px 20px rgba(204,0,0,0.5), 0 0 20px rgba(255,215,0,0.3) !important;
+  animation: gold-shimmer 1.5s linear infinite;
+}
+
+.btn-secondary {
+  background: transparent !important;
+  border: 2px solid #FFD700 !important;
+  color: #FFD700 !important;
+  font-family: 'Noto Serif SC', serif !important;
+  font-weight: 700 !important;
+  border-radius: 0.5rem !important;
+}
+
+.btn-secondary:hover {
+  background: rgba(255,215,0,0.15) !important;
+  box-shadow: 0 0 15px rgba(255,215,0,0.3) !important;
+}
+
+/* ============================================================
+   PROGRESS BAR — golden dragon
+   ============================================================ */
+.progress {
+  background: #3D0E02 !important;
+  border: 1px solid #6A1F08 !important;
+  border-radius: 0.5rem !important;
+  height: 1.2rem !important;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, #CC0000 0%, #FFD700 50%, #CC0000 100%) !important;
+  background-size: 200% auto !important;
+  animation: gold-shimmer 3s linear infinite;
+  border-radius: 0.5rem !important;
+}
+
+/* ============================================================
+   FORM CONTROLS
+   ============================================================ */
+.form-control, .form-select {
+  background: #2A0000 !important;
+  color: #FFE8C8 !important;
+  border: 1px solid #6A1F08 !important;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #FFD700 !important;
+  box-shadow: 0 0 0 3px rgba(255,215,0,0.25) !important;
+}
+
+/* ============================================================
+   OFFCANVAS
+   ============================================================ */
+.offcanvas {
+  background: #1A0000 !important;
+  border-left: 3px solid #FFD700 !important;
+  box-shadow: -10px 0 30px rgba(204,0,0,0.4) !important;
+}
+
+/* ============================================================
+   BADGE
+   ============================================================ */
+.badge.bg-primary {
+  background: #CC0000 !important;
+  border: 1px solid #FFD700 !important;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #1A0000; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #CC0000, #FFD700);
+  border-radius: 3px;
+}
+
+::selection {
+  background: #CC0000;
+  color: #FFD700;
+}

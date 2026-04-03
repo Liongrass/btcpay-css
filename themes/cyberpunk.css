@@ -1,0 +1,457 @@
+/* =============================================================================
+   CYBERPUNK — BTCPay CSS Theme
+   Neon-soaked dystopia. Dark skies, neon lights, sharp angles, glitch effects.
+   ============================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&display=swap');
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+@keyframes neon-flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow:
+      0 0 4px #fff,
+      0 0 10px #fff,
+      0 0 20px #00FFFF,
+      0 0 40px #00FFFF,
+      0 0 80px #00FFFF;
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
+  }
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); clip-path: inset(0 0 100% 0); }
+  10% { transform: translate(-3px, 2px); clip-path: inset(10% 0 70% 0); }
+  20% { transform: translate(3px, -2px); clip-path: inset(30% 0 50% 0); }
+  30% { transform: translate(-3px, 1px); clip-path: inset(50% 0 30% 0); }
+  40% { transform: translate(2px, -1px); clip-path: inset(70% 0 10% 0); }
+  50% { transform: translate(0); clip-path: inset(0 0 100% 0); }
+  100% { transform: translate(0); clip-path: inset(0 0 0 0); }
+}
+
+@keyframes scanlines {
+  from { background-position: 0 0; }
+  to   { background-position: 0 100%; }
+}
+
+@keyframes pulse-border {
+  0%, 100% { box-shadow: 0 0 5px #00FFFF, 0 0 10px #00FFFF, inset 0 0 5px rgba(0,255,255,0.1); }
+  50%       { box-shadow: 0 0 15px #00FFFF, 0 0 30px #00FFFF, inset 0 0 10px rgba(0,255,255,0.2); }
+}
+
+@keyframes btn-glow-cyan {
+  0%, 100% { box-shadow: 0 0 8px #00FFFF, 0 0 20px rgba(0,255,255,0.4); }
+  50%       { box-shadow: 0 0 16px #00FFFF, 0 0 40px rgba(0,255,255,0.7); }
+}
+
+@keyframes btn-glow-magenta {
+  0%, 100% { box-shadow: 0 0 8px #FF00FF, 0 0 20px rgba(255,0,255,0.4); }
+  50%       { box-shadow: 0 0 16px #FF00FF, 0 0 40px rgba(255,0,255,0.7); }
+}
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES
+   ============================================================ */
+:root {
+  /* Border radius — sharp, angular */
+  --btcpay-border-radius:     0px;
+  --btcpay-border-radius-l:   2px;
+  --btcpay-border-radius-xl:  4px;
+  --btcpay-border-radius-xxl: 6px;
+
+  /* Transitions */
+  --btcpay-transition-duration-fast:    .15s;
+  --btcpay-transition-duration-default: .25s;
+  --btcpay-transition-duration-slow:    .4s;
+
+  /* Brand identity */
+  --btcpay-brand-primary:   #00FFFF;
+  --btcpay-brand-secondary: #FF00FF;
+  --btcpay-brand-tertiary:  #FFD700;
+  --btcpay-brand-dark:      #0a0a1f;
+
+  /* Whites & blacks */
+  --btcpay-white:     #e0e0ff;
+  --btcpay-white-rgb: 224, 224, 255;
+  --btcpay-black:     #000010;
+  --btcpay-black-rgb: 0, 0, 16;
+
+  /* Neutral scale — cool blue-greys */
+  --btcpay-neutral-light-100: #0e0e2a;
+  --btcpay-neutral-light-100-rgb: 14,14,42;
+  --btcpay-neutral-light-200: #141432;
+  --btcpay-neutral-light-200-rgb: 20,20,50;
+  --btcpay-neutral-light-300: #1c1c3e;
+  --btcpay-neutral-light-300-rgb: 28,28,62;
+  --btcpay-neutral-light-400: #26264e;
+  --btcpay-neutral-light-400-rgb: 38,38,78;
+  --btcpay-neutral-light-500: #4a4a7a;
+  --btcpay-neutral-light-500-rgb: 74,74,122;
+  --btcpay-neutral-light-600: #7070a0;
+  --btcpay-neutral-light-600-rgb: 112,112,160;
+  --btcpay-neutral-light-700: #9090b8;
+  --btcpay-neutral-light-700-rgb: 144,144,184;
+  --btcpay-neutral-light-800: #b0b0cc;
+  --btcpay-neutral-light-800-rgb: 176,176,204;
+  --btcpay-neutral-light-900: #d0d0e8;
+  --btcpay-neutral-light-900-rgb: 208,208,232;
+
+  /* Primary scale — cyan */
+  --btcpay-primary-100: #003333;
+  --btcpay-primary-100-rgb: 0,51,51;
+  --btcpay-primary-200: #005555;
+  --btcpay-primary-200-rgb: 0,85,85;
+  --btcpay-primary-300: #007777;
+  --btcpay-primary-300-rgb: 0,119,119;
+  --btcpay-primary-400: #009999;
+  --btcpay-primary-400-rgb: 0,153,153;
+  --btcpay-primary-500: #00CCCC;
+  --btcpay-primary-500-rgb: 0,204,204;
+  --btcpay-primary-600: #00DDDD;
+  --btcpay-primary-600-rgb: 0,221,221;
+  --btcpay-primary-700: #00EEEE;
+  --btcpay-primary-700-rgb: 0,238,238;
+  --btcpay-primary-800: #00FFFF;
+  --btcpay-primary-800-rgb: 0,255,255;
+  --btcpay-primary-900: #80FFFF;
+  --btcpay-primary-900-rgb: 128,255,255;
+  --btcpay-primary-rgb: 0, 255, 255;
+
+  /* Green scale (repurposed as neon lime) */
+  --btcpay-green-100: #001a00;
+  --btcpay-green-100-rgb: 0,26,0;
+  --btcpay-green-500: #39FF14;
+  --btcpay-green-500-rgb: 57,255,20;
+  --btcpay-green-700: #1aaa00;
+  --btcpay-green-700-rgb: 26,170,0;
+  --btcpay-green-900: #003300;
+  --btcpay-green-900-rgb: 0,51,0;
+  --btcpay-green-rgb: 57,255,20;
+
+  /* Blue scale (repurposed as electric purple) */
+  --btcpay-blue-100: #1a001a;
+  --btcpay-blue-100-rgb: 26,0,26;
+  --btcpay-blue-500: #CC00FF;
+  --btcpay-blue-500-rgb: 204,0,255;
+  --btcpay-blue-700: #8800aa;
+  --btcpay-blue-700-rgb: 136,0,170;
+  --btcpay-blue-900: #330033;
+  --btcpay-blue-900-rgb: 51,0,51;
+  --btcpay-blue-rgb: 204,0,255;
+
+  /* Yellow scale (kept as electric gold) */
+  --btcpay-yellow-100: #1a1400;
+  --btcpay-yellow-100-rgb: 26,20,0;
+  --btcpay-yellow-500: #FFD700;
+  --btcpay-yellow-500-rgb: 255,215,0;
+  --btcpay-yellow-700: #aa8800;
+  --btcpay-yellow-700-rgb: 170,136,0;
+  --btcpay-yellow-900: #332900;
+  --btcpay-yellow-900-rgb: 51,41,0;
+  --btcpay-yellow-rgb: 255,215,0;
+
+  /* Red scale (neon red) */
+  --btcpay-red-100: #1a0000;
+  --btcpay-red-100-rgb: 26,0,0;
+  --btcpay-red-500: #FF1744;
+  --btcpay-red-500-rgb: 255,23,68;
+  --btcpay-red-700: #c50027;
+  --btcpay-red-700-rgb: 197,0,39;
+  --btcpay-red-900: #3d0010;
+  --btcpay-red-900-rgb: 61,0,16;
+  --btcpay-red-rgb: 255,23,68;
+
+  /* Typography */
+  --btcpay-font-family-base:       'Orbitron', 'Share Tech Mono', monospace;
+  --btcpay-font-family-monospace:  'Share Tech Mono', 'Courier New', monospace;
+  --btcpay-font-size-xs:  10px;
+  --btcpay-font-size-s:   12px;
+  --btcpay-font-size-m:   13px;
+  --btcpay-font-size-l:   18px;
+  --btcpay-font-size-xl:  24px;
+  --btcpay-font-size-xxl: 32px;
+  --btcpay-font-weight-normal:   400;
+  --btcpay-font-weight-semibold: 700;
+  --btcpay-font-weight-bold:     900;
+
+  /* Neutral tokens */
+  --btcpay-neutral-100: var(--btcpay-neutral-light-100);
+  --btcpay-neutral-200: var(--btcpay-neutral-light-200);
+  --btcpay-neutral-300: var(--btcpay-neutral-light-300);
+  --btcpay-neutral-400: var(--btcpay-neutral-light-400);
+  --btcpay-neutral-500: var(--btcpay-neutral-light-500);
+  --btcpay-neutral-600: var(--btcpay-neutral-light-600);
+  --btcpay-neutral-700: var(--btcpay-neutral-light-700);
+  --btcpay-neutral-800: var(--btcpay-neutral-light-800);
+  --btcpay-neutral-900: var(--btcpay-neutral-light-900);
+
+  /* Body */
+  --btcpay-body-bg-rgb:       10, 10, 31;
+  --btcpay-body-bg-light:     #0e0e2a;
+  --btcpay-body-bg-medium:    #141432;
+  --btcpay-body-bg-hover:     #1c1c3e;
+  --btcpay-body-text:         #c8c8f0;
+  --btcpay-body-text-muted:   #7070a0;
+  --btcpay-body-text-rgb:     200, 200, 240;
+  --btcpay-body-link:         #00FFFF;
+  --btcpay-body-link-rgb:     0, 255, 255;
+  --btcpay-body-link-accent:  #00CCCC;
+  --btcpay-body-shadow:       rgba(0, 255, 255, 0.4);
+  --btcpay-body-border-light: #1c1c3e;
+  --btcpay-body-border-medium:#26264e;
+
+  /* Header */
+  --btcpay-header-bg:          #080818;
+  --btcpay-header-text:        #00FFFF;
+  --btcpay-header-link:        #00FFFF;
+  --btcpay-header-link-accent: #FF00FF;
+  --btcpay-header-link-active: #FF00FF;
+
+  /* Nav */
+  --btcpay-nav-link:         #9090b8;
+  --btcpay-nav-link-accent:  #b0b0cc;
+  --btcpay-nav-link-active:  #00FFFF;
+  --btcpay-nav-border-active:#00FFFF;
+
+  /* Footer */
+  --btcpay-footer-bg:        #080818;
+  --btcpay-footer-text:      #4a4a7a;
+  --btcpay-footer-link:      #4a4a7a;
+  --btcpay-footer-link-accent:#7070a0;
+
+  /* Form */
+  --btcpay-form-bg:           #0e0e2a;
+  --btcpay-form-bg-hover:     #141432;
+  --btcpay-form-bg-addon:     #1c1c3e;
+  --btcpay-form-bg-disabled:  #0a0a1f;
+  --btcpay-form-text:         #c8c8f0;
+  --btcpay-form-text-label:   #9090b8;
+  --btcpay-form-border:       #26264e;
+  --btcpay-form-border-hover: #00FFFF;
+  --btcpay-form-border-focus: #00FFFF;
+  --btcpay-form-shadow-focus: rgba(0, 255, 255, 0.35);
+
+  /* Tile & code */
+  --btcpay-bg-tile:  #0e0e2a;
+  --btcpay-bg-dark:  #080818;
+  --btcpay-pre-bg:   #060610;
+  --btcpay-pre-text: #00FFFF;
+
+  /* Primary button: cyan */
+  --btcpay-primary:             #00FFFF;
+  --btcpay-primary-accent:      #00CCCC;
+  --btcpay-primary-text:        #000010;
+  --btcpay-primary-text-hover:  #000010;
+  --btcpay-primary-text-active: #000010;
+  --btcpay-primary-bg-hover:    #00DDDD;
+  --btcpay-primary-bg-active:   #00BBBB;
+  --btcpay-primary-border:      #00FFFF;
+  --btcpay-primary-shadow:      rgba(0, 255, 255, 0.55);
+
+  /* Secondary button: magenta outline */
+  --btcpay-secondary:             #1c1c3e;
+  --btcpay-secondary-text:        #FF00FF;
+  --btcpay-secondary-text-hover:  #FF00FF;
+  --btcpay-secondary-border:      #FF00FF;
+  --btcpay-secondary-border-hover:#FF80FF;
+  --btcpay-secondary-shadow:      rgba(255, 0, 255, 0.35);
+
+  /* Success: neon lime */
+  --btcpay-success:        #39FF14;
+  --btcpay-success-accent: #1aaa00;
+  --btcpay-success-text:   #000010;
+  --btcpay-success-shadow: rgba(57, 255, 20, 0.4);
+
+  /* Info: electric purple */
+  --btcpay-info:        #CC00FF;
+  --btcpay-info-accent: #8800aa;
+  --btcpay-info-text:   #ffffff;
+  --btcpay-info-shadow: rgba(204, 0, 255, 0.4);
+
+  /* Warning: electric gold */
+  --btcpay-warning:        #FFD700;
+  --btcpay-warning-accent: #aa8800;
+  --btcpay-warning-text:   #000010;
+  --btcpay-warning-shadow: rgba(255, 215, 0, 0.4);
+
+  /* Danger: neon red */
+  --btcpay-danger:        #FF1744;
+  --btcpay-danger-accent: #c50027;
+  --btcpay-danger-text:   #ffffff;
+  --btcpay-danger-shadow: rgba(255, 23, 68, 0.4);
+}
+
+/* ============================================================
+   BODY — dark base + scanline overlay
+   ============================================================ */
+body {
+  background-color: #0a0a1f;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 255, 255, 0.015) 2px,
+      rgba(0, 255, 255, 0.015) 4px
+    );
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   HEADINGS — neon glow on store names / titles
+   ============================================================ */
+.store-name,
+h1, h2, h3 {
+  color: #00FFFF !important;
+  text-shadow:
+    0 0 6px #00FFFF,
+    0 0 12px rgba(0,255,255,0.5);
+  animation: neon-flicker 6s infinite;
+}
+
+/* ============================================================
+   STORE HEADER & FOOTER
+   ============================================================ */
+.store-header,
+header.store-header {
+  background: #080818 !important;
+  border-bottom: 1px solid #00FFFF !important;
+  box-shadow: 0 2px 20px rgba(0,255,255,0.3);
+}
+
+.store-footer,
+footer {
+  background: #080818 !important;
+  border-top: 1px solid #26264e !important;
+}
+
+/* ============================================================
+   CARDS — glowing borders
+   ============================================================ */
+.card, .tile.card {
+  background: #0e0e2a !important;
+  border: 1px solid #26264e !important;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.card:hover, .tile.card:hover {
+  border-color: #00FFFF !important;
+  box-shadow: 0 0 15px rgba(0,255,255,0.3) !important;
+}
+
+/* ============================================================
+   BUTTONS — neon with animation
+   ============================================================ */
+.btn-primary {
+  background: #00FFFF !important;
+  color: #000010 !important;
+  border: 2px solid #00FFFF !important;
+  font-family: 'Orbitron', monospace !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.1em !important;
+  animation: btn-glow-cyan 2.5s ease-in-out infinite;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  padding: 0.6rem 1.4rem !important;
+}
+
+.btn-primary:hover {
+  background: #000010 !important;
+  color: #00FFFF !important;
+  box-shadow: 0 0 25px rgba(0,255,255,0.8) !important;
+}
+
+.btn-secondary {
+  background: transparent !important;
+  color: #FF00FF !important;
+  border: 2px solid #FF00FF !important;
+  font-family: 'Orbitron', monospace !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  animation: btn-glow-magenta 3s ease-in-out infinite;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+
+.btn-secondary:hover {
+  background: #FF00FF !important;
+  color: #000010 !important;
+}
+
+/* ============================================================
+   PROGRESS BAR (crowdfund) — neon fill
+   ============================================================ */
+.progress {
+  background: #1c1c3e !important;
+  border: 1px solid #26264e !important;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, #00FFFF, #FF00FF) !important;
+  box-shadow: 0 0 10px rgba(0,255,255,0.5) !important;
+}
+
+/* ============================================================
+   BADGES
+   ============================================================ */
+.badge {
+  font-family: 'Orbitron', monospace !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  border-radius: 0 !important;
+}
+
+/* ============================================================
+   FORM CONTROLS
+   ============================================================ */
+.form-control, .form-select {
+  background: #0e0e2a !important;
+  color: #c8c8f0 !important;
+  border: 1px solid #26264e !important;
+  border-radius: 0 !important;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #00FFFF !important;
+  box-shadow: 0 0 0 2px rgba(0,255,255,0.35), 0 0 15px rgba(0,255,255,0.2) !important;
+}
+
+/* ============================================================
+   POS ITEMS — cyberpunk product cards
+   ============================================================ */
+.posItem .card-body {
+  background: #0e0e2a !important;
+}
+
+.posItem .card-footer {
+  background: #080818 !important;
+  border-top: 1px solid #00FFFF !important;
+}
+
+/* ============================================================
+   OFFCANVAS — dark side panel
+   ============================================================ */
+.offcanvas {
+  background: #080818 !important;
+  border-left: 2px solid #00FFFF !important;
+  box-shadow: -10px 0 40px rgba(0,255,255,0.2) !important;
+}
+
+/* ============================================================
+   SCROLLBAR — neon thin
+   ============================================================ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0a0a1f; }
+::-webkit-scrollbar-thumb { background: #00FFFF; }
+::-webkit-scrollbar-thumb:hover { background: #FF00FF; }
+
+/* ============================================================
+   SELECTION
+   ============================================================ */
+::selection {
+  background: #00FFFF;
+  color: #000010;
+}

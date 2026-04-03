@@ -1,0 +1,448 @@
+/* =============================================================================
+   HEAVY METAL — BTCPay CSS Theme
+   Black skies, blood steel, chrome razors. Turn it up to eleven.
+   ============================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Metal+Mania&family=Oswald:wght@400;600;700&family=Bebas+Neue&display=swap');
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+@keyframes lightning-strike {
+  0%, 93%, 100% { opacity: 1; }
+  94%, 96%, 98% { opacity: 0; }
+  95%, 97%, 99% { opacity: 1; }
+}
+
+@keyframes chrome-reflect {
+  0%   { background-position: -300% center; }
+  100% { background-position: 300% center; }
+}
+
+@keyframes blood-drip {
+  0%   { transform: translateY(-4px); }
+  60%  { transform: translateY(4px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes metal-shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-3px) rotate(-0.5deg); }
+  40%       { transform: translateX(3px) rotate(0.5deg); }
+  60%       { transform: translateX(-2px); }
+  80%       { transform: translateX(2px); }
+}
+
+@keyframes ember-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(139,0,0,0.4), 0 0 15px rgba(139,0,0,0.2); }
+  50%       { box-shadow: 0 0 15px rgba(200,0,0,0.6), 0 0 35px rgba(139,0,0,0.4); }
+}
+
+@keyframes static-noise {
+  0%   { background-position: 0 0; }
+  100% { background-position: 100px 100px; }
+}
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES
+   ============================================================ */
+:root {
+  /* Border radius — zero tolerance, sharp metal */
+  --btcpay-border-radius:     0px;
+  --btcpay-border-radius-l:   2px;
+  --btcpay-border-radius-xl:  4px;
+  --btcpay-border-radius-xxl: 6px;
+
+  /* Fast, aggressive transitions */
+  --btcpay-transition-duration-fast:    .1s;
+  --btcpay-transition-duration-default: .2s;
+  --btcpay-transition-duration-slow:    .35s;
+
+  /* Brand — blood & chrome */
+  --btcpay-brand-primary:   #8B0000;
+  --btcpay-brand-secondary: #C0C0C0;
+  --btcpay-brand-tertiary:  #660000;
+  --btcpay-brand-dark:      #0A0A0A;
+
+  --btcpay-white:     #D8D8D8;
+  --btcpay-white-rgb: 216, 216, 216;
+  --btcpay-black:     #000000;
+  --btcpay-black-rgb: 0, 0, 0;
+
+  /* Neutral — black steel */
+  --btcpay-neutral-light-100: #0A0A0A;
+  --btcpay-neutral-light-100-rgb: 10,10,10;
+  --btcpay-neutral-light-200: #141414;
+  --btcpay-neutral-light-200-rgb: 20,20,20;
+  --btcpay-neutral-light-300: #1E1E1E;
+  --btcpay-neutral-light-300-rgb: 30,30,30;
+  --btcpay-neutral-light-400: #282828;
+  --btcpay-neutral-light-400-rgb: 40,40,40;
+  --btcpay-neutral-light-500: #505050;
+  --btcpay-neutral-light-500-rgb: 80,80,80;
+  --btcpay-neutral-light-600: #787878;
+  --btcpay-neutral-light-600-rgb: 120,120,120;
+  --btcpay-neutral-light-700: #A0A0A0;
+  --btcpay-neutral-light-700-rgb: 160,160,160;
+  --btcpay-neutral-light-800: #C0C0C0;
+  --btcpay-neutral-light-800-rgb: 192,192,192;
+  --btcpay-neutral-light-900: #D8D8D8;
+  --btcpay-neutral-light-900-rgb: 216,216,216;
+
+  /* Primary scale — blood red */
+  --btcpay-primary-100: #200000;
+  --btcpay-primary-100-rgb: 32,0,0;
+  --btcpay-primary-200: #3D0000;
+  --btcpay-primary-200-rgb: 61,0,0;
+  --btcpay-primary-300: #5A0000;
+  --btcpay-primary-300-rgb: 90,0,0;
+  --btcpay-primary-400: #740000;
+  --btcpay-primary-400-rgb: 116,0,0;
+  --btcpay-primary-500: #8B0000;
+  --btcpay-primary-500-rgb: 139,0,0;
+  --btcpay-primary-600: #A50000;
+  --btcpay-primary-600-rgb: 165,0,0;
+  --btcpay-primary-700: #BF0000;
+  --btcpay-primary-700-rgb: 191,0,0;
+  --btcpay-primary-800: #D40000;
+  --btcpay-primary-800-rgb: 212,0,0;
+  --btcpay-primary-900: #E80000;
+  --btcpay-primary-900-rgb: 232,0,0;
+  --btcpay-primary-rgb: 139, 0, 0;
+
+  /* Green scale = toxic green */
+  --btcpay-green-100: #001400;
+  --btcpay-green-100-rgb: 0,20,0;
+  --btcpay-green-500: #4A7A00;
+  --btcpay-green-500-rgb: 74,122,0;
+  --btcpay-green-700: #3A6000;
+  --btcpay-green-700-rgb: 58,96,0;
+  --btcpay-green-900: #1E3200;
+  --btcpay-green-900-rgb: 30,50,0;
+  --btcpay-green-rgb: 74,122,0;
+
+  /* Blue scale = cold steel */
+  --btcpay-blue-100: #0A0A14;
+  --btcpay-blue-100-rgb: 10,10,20;
+  --btcpay-blue-500: #304870;
+  --btcpay-blue-500-rgb: 48,72,112;
+  --btcpay-blue-700: #203050;
+  --btcpay-blue-700-rgb: 32,48,80;
+  --btcpay-blue-900: #101828;
+  --btcpay-blue-900-rgb: 16,24,40;
+  --btcpay-blue-rgb: 48,72,112;
+
+  /* Yellow scale = sulfur */
+  --btcpay-yellow-100: #141000;
+  --btcpay-yellow-100-rgb: 20,16,0;
+  --btcpay-yellow-500: #7A6000;
+  --btcpay-yellow-500-rgb: 122,96,0;
+  --btcpay-yellow-700: #604800;
+  --btcpay-yellow-700-rgb: 96,72,0;
+  --btcpay-yellow-900: #302400;
+  --btcpay-yellow-900-rgb: 48,36,0;
+  --btcpay-yellow-rgb: 122,96,0;
+
+  /* Red scale */
+  --btcpay-red-100: #1A0000;
+  --btcpay-red-100-rgb: 26,0,0;
+  --btcpay-red-500: #8B0000;
+  --btcpay-red-500-rgb: 139,0,0;
+  --btcpay-red-700: #660000;
+  --btcpay-red-700-rgb: 102,0,0;
+  --btcpay-red-900: #3D0000;
+  --btcpay-red-900-rgb: 61,0,0;
+  --btcpay-red-rgb: 139,0,0;
+
+  /* Typography */
+  --btcpay-font-family-base:      'Oswald', 'Bebas Neue', 'Arial Black', sans-serif;
+  --btcpay-font-family-monospace: 'Courier New', monospace;
+  --btcpay-font-size-m:   14px;
+  --btcpay-font-size-l:   20px;
+  --btcpay-font-size-xl:  28px;
+  --btcpay-font-size-xxl: 38px;
+  --btcpay-font-weight-normal:   400;
+  --btcpay-font-weight-semibold: 600;
+  --btcpay-font-weight-bold:     700;
+
+  /* Neutral tokens */
+  --btcpay-neutral-100: var(--btcpay-neutral-light-100);
+  --btcpay-neutral-200: var(--btcpay-neutral-light-200);
+  --btcpay-neutral-300: var(--btcpay-neutral-light-300);
+  --btcpay-neutral-400: var(--btcpay-neutral-light-400);
+  --btcpay-neutral-500: var(--btcpay-neutral-light-500);
+  --btcpay-neutral-600: var(--btcpay-neutral-light-600);
+  --btcpay-neutral-700: var(--btcpay-neutral-light-700);
+  --btcpay-neutral-800: var(--btcpay-neutral-light-800);
+  --btcpay-neutral-900: var(--btcpay-neutral-light-900);
+
+  /* Body */
+  --btcpay-body-bg-rgb:       10, 10, 10;
+  --btcpay-body-bg-light:     #141414;
+  --btcpay-body-bg-medium:    #1E1E1E;
+  --btcpay-body-bg-hover:     #141414;
+  --btcpay-body-text:         #C0C0C0;
+  --btcpay-body-text-muted:   #505050;
+  --btcpay-body-text-rgb:     192, 192, 192;
+  --btcpay-body-link:         #8B0000;
+  --btcpay-body-link-rgb:     139, 0, 0;
+  --btcpay-body-link-accent:  #A50000;
+  --btcpay-body-shadow:       rgba(139, 0, 0, 0.5);
+  --btcpay-body-border-light: #1E1E1E;
+  --btcpay-body-border-medium:#282828;
+
+  /* Header */
+  --btcpay-header-bg:          #000000;
+  --btcpay-header-text:        #C0C0C0;
+  --btcpay-header-link:        #C0C0C0;
+  --btcpay-header-link-accent: #8B0000;
+  --btcpay-header-link-active: #D40000;
+
+  /* Nav */
+  --btcpay-nav-link:         #505050;
+  --btcpay-nav-link-active:  #C0C0C0;
+  --btcpay-nav-border-active:#8B0000;
+
+  /* Footer */
+  --btcpay-footer-bg:          #000000;
+  --btcpay-footer-text:        #505050;
+  --btcpay-footer-link:        #787878;
+  --btcpay-footer-link-accent: #A0A0A0;
+
+  /* Form */
+  --btcpay-form-bg:          #141414;
+  --btcpay-form-bg-addon:    #1E1E1E;
+  --btcpay-form-text:        #C0C0C0;
+  --btcpay-form-text-label:  #A0A0A0;
+  --btcpay-form-border:      #282828;
+  --btcpay-form-border-hover:#8B0000;
+  --btcpay-form-border-focus:#8B0000;
+  --btcpay-form-shadow-focus: rgba(139, 0, 0, 0.4);
+
+  /* Tiles */
+  --btcpay-bg-tile: #141414;
+  --btcpay-bg-dark: #000000;
+  --btcpay-pre-bg:  #000000;
+  --btcpay-pre-text:#C0C0C0;
+
+  /* Primary: blood red */
+  --btcpay-primary:            #8B0000;
+  --btcpay-primary-accent:     #660000;
+  --btcpay-primary-text:       #C0C0C0;
+  --btcpay-primary-text-hover: #D8D8D8;
+  --btcpay-primary-bg-hover:   #A50000;
+  --btcpay-primary-bg-active:  #BF0000;
+  --btcpay-primary-border:     #8B0000;
+  --btcpay-primary-shadow:     rgba(139, 0, 0, 0.55);
+
+  /* Secondary: chrome */
+  --btcpay-secondary:            #1E1E1E;
+  --btcpay-secondary-text:       #C0C0C0;
+  --btcpay-secondary-text-hover: #D8D8D8;
+  --btcpay-secondary-border:     #505050;
+  --btcpay-secondary-shadow:     rgba(80, 80, 80, 0.4);
+
+  /* Success: dirty green */
+  --btcpay-success:        #4A7A00;
+  --btcpay-success-accent: #3A6000;
+  --btcpay-success-text:   #C0C0C0;
+  --btcpay-success-shadow: rgba(74, 122, 0, 0.4);
+
+  /* Info: cold steel */
+  --btcpay-info:        #304870;
+  --btcpay-info-accent: #203050;
+  --btcpay-info-text:   #C0C0C0;
+  --btcpay-info-shadow: rgba(48, 72, 112, 0.4);
+
+  /* Warning: sulfur */
+  --btcpay-warning:        #7A6000;
+  --btcpay-warning-accent: #604800;
+  --btcpay-warning-text:   #C0C0C0;
+  --btcpay-warning-shadow: rgba(122, 96, 0, 0.4);
+
+  /* Danger: full blood */
+  --btcpay-danger:        #D40000;
+  --btcpay-danger-accent: #A50000;
+  --btcpay-danger-text:   #C0C0C0;
+  --btcpay-danger-shadow: rgba(212, 0, 0, 0.5);
+}
+
+/* ============================================================
+   BODY — pure darkness with subtle noise
+   ============================================================ */
+body {
+  background-color: #0A0A0A;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(139,0,0,0.02) 3px,
+      rgba(139,0,0,0.02) 4px
+    );
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   STORE HEADER — forged iron
+   ============================================================ */
+.store-header,
+header.store-header {
+  background: #000000 !important;
+  border-bottom: 3px solid #8B0000 !important;
+  box-shadow: 0 4px 20px rgba(139,0,0,0.3), 0 1px 0 #282828 !important;
+}
+
+.store-name {
+  font-family: 'Metal Mania', 'Oswald', sans-serif !important;
+  font-weight: 700 !important;
+  color: #C0C0C0 !important;
+  text-shadow:
+    1px 1px 0 #000,
+    -1px -1px 0 #000,
+    0 0 15px rgba(139,0,0,0.5);
+  animation: ember-glow 3s ease-in-out infinite, lightning-strike 8s infinite;
+  letter-spacing: 0.08em;
+}
+
+/* ============================================================
+   CARDS — steel plates
+   ============================================================ */
+.card, .tile.card {
+  background: #141414 !important;
+  border: 1px solid #282828 !important;
+  border-top: 2px solid #505050 !important;
+  box-shadow:
+    0 4px 15px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(192,192,192,0.05) !important;
+  transition: border-color 0.15s, box-shadow 0.15s !important;
+}
+
+.card:hover, .tile.card:hover {
+  border-color: #8B0000 !important;
+  box-shadow: 0 4px 20px rgba(139,0,0,0.3) !important;
+  animation: metal-shake 0.3s ease-in-out;
+}
+
+/* ============================================================
+   BUTTONS — stamped metal
+   ============================================================ */
+.btn-primary {
+  background:
+    linear-gradient(180deg, #A50000 0%, #8B0000 40%, #740000 100%) !important;
+  border: 1px solid #5A0000 !important;
+  border-top: 1px solid #BF0000 !important;
+  color: #D8D8D8 !important;
+  font-family: 'Oswald', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 1.05em !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.12em !important;
+  border-radius: 0 !important;
+  padding: 0.65rem 1.8rem !important;
+  box-shadow:
+    0 4px 0 #3D0000,
+    0 6px 15px rgba(0,0,0,0.5) !important;
+  clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+  transition: transform 0.1s, box-shadow 0.1s !important;
+}
+
+.btn-primary:hover {
+  background:
+    linear-gradient(180deg, #BF0000 0%, #A50000 40%, #8B0000 100%) !important;
+  box-shadow:
+    0 6px 0 #3D0000,
+    0 8px 20px rgba(139,0,0,0.5) !important;
+  transform: translateY(-2px) !important;
+  animation: ember-glow 1.5s ease-in-out infinite;
+}
+
+.btn-primary:active {
+  transform: translateY(3px) !important;
+  box-shadow: 0 1px 0 #3D0000 !important;
+}
+
+.btn-secondary {
+  background:
+    linear-gradient(180deg, #303030 0%, #1E1E1E 50%, #141414 100%) !important;
+  background-size: 200% auto !important;
+  border: 1px solid #505050 !important;
+  border-top: 1px solid #787878 !important;
+  color: #A0A0A0 !important;
+  font-family: 'Oswald', sans-serif !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.1em !important;
+  border-radius: 0 !important;
+  box-shadow: 0 3px 0 #0A0A0A !important;
+  animation: chrome-reflect 4s linear infinite;
+}
+
+.btn-secondary:hover {
+  color: #C0C0C0 !important;
+  border-color: #8B0000 !important;
+}
+
+/* ============================================================
+   PROGRESS BAR — blood fill
+   ============================================================ */
+.progress {
+  background: #1E1E1E !important;
+  border: 1px solid #282828 !important;
+  border-radius: 0 !important;
+  height: 1rem !important;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.5) !important;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, #5A0000, #8B0000, #D40000) !important;
+  border-radius: 0 !important;
+  animation: ember-glow 2s ease-in-out infinite;
+}
+
+/* ============================================================
+   FORM CONTROLS
+   ============================================================ */
+.form-control, .form-select {
+  background: #141414 !important;
+  color: #C0C0C0 !important;
+  border: 1px solid #282828 !important;
+  border-radius: 0 !important;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #8B0000 !important;
+  box-shadow: 0 0 0 2px rgba(139,0,0,0.35), 0 0 10px rgba(139,0,0,0.2) !important;
+}
+
+/* ============================================================
+   OFFCANVAS
+   ============================================================ */
+.offcanvas {
+  background: #0A0A0A !important;
+  border-left: 3px solid #8B0000 !important;
+  box-shadow: -10px 0 30px rgba(139,0,0,0.2) !important;
+}
+
+/* ============================================================
+   BADGES
+   ============================================================ */
+.badge {
+  border-radius: 0 !important;
+  font-family: 'Oswald', sans-serif !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0A0A0A; }
+::-webkit-scrollbar-thumb { background: #8B0000; }
+::-webkit-scrollbar-thumb:hover { background: #D40000; }
+
+::selection {
+  background: #8B0000;
+  color: #D8D8D8;
+}
