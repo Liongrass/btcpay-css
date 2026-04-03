@@ -48,58 +48,58 @@ You may clone this repository with `git clone https://github.com/Liongrass/btcpa
 
 
 ### Flower Power
-- **Colors:** Warm cream `#FFF8E6` with hot pink `#FF6B9D`, sunflower yellow `#FFD93D`, and groovy purple `#9B59B6`
-- **Font:** Fredoka One, Pacifico
-- **Shape:** Maximum roundness — everything is a pill or circle
-- **Animations:** Rainbow-cycling borders, floating bounce on store name, cards tilt on hover, psychedelic progress bar
 
-### 50s Diner
-- **Colors:** Clean white with cherry red `#E8002D`, chrome silver, and mustard yellow `#FFD600`
-- **Font:** Righteous, Fredericka the Great
-- **Shape:** Rounded retro — medium radius with diner-counter curves
-- **Animations:** Jukebox bounce on hover, neon-sign flicker on store name, chrome-shine on secondary buttons, 3D push-press on primary buttons
+![Flower Power Point of Sale](screenshots/flowerpower.png)
 
-### Arab Shawarma
-- **Colors:** Sand `#F8EDD0`, terracotta `#C1440E`, saffron gold `#D4AC0D`, dark mahogany header
-- **Font:** Cairo (supports Arabic-inspired aesthetic), Amiri
-- **Shape:** Architectural arches — card images have arch-top border-radius
-- **Animations:** Lantern flicker on store name, gold shimmer on buttons, arch-glow pulse
+![Flower Power Invoice](screenshots/flowerpower_checkout.png)
 
-### Chinese New Year
-- **Colors:** Deep crimson background `#1A0000`, bright red `#CC0000`, pure gold `#FFD700`
-- **Font:** Ma Shan Zheng, Noto Serif SC, ZCOOL XiaoWei
-- **Shape:** Auspicious round shapes — larger border-radius for luck
-- **Animations:** Dragon wave on store name, gold shimmer progress bar, celebration pulse on buttons, lantern sway
+### Diner
 
-### Antique Bookstore
-- **Colors:** Parchment `#F4E4C1`, aged paper `#F9F3E8`, deep brown `#5C3317`, antique gold `#B8860B`
-- **Font:** Lora (serif), Playfair Display (italic headers), IM Fell English
-- **Shape:** Near-square — minimal radius for manuscript aesthetic
-- **Animations:** Candle flicker on store name, page-turn effect on card hover, sepia pulse on body, ink fade-in on cards
+![Diner Point of Sale](screenshots/diner.png)
+
+![Diner Invoice](screenshots/diner_checkout.png)
+
+### Pita Bread
+
+![Pita Bread Point of Sale](screenshots/pita.png)
+
+![Pita Bread Invoice](screenshots/pita_checkout.png)
+
+### Fortune Cookie
+
+![Fortune Cookie Point of Sale](screenshots/fortune-cookie.png)
+
+![Fortune Cookie Invoice](screenshots/fortune-cookie_checkout.png)
+
+### Antique Store
+
+![Antique Store Point of Sale](screenshots/antique.png)
+
+![Antique Store Invoice](screenshots/antique_checkout.png)
 
 ### Alpine
-- **Colors:** Snow white `#F0F8FF` to sky blue `#E3F2FD`, mountain blue `#1565C0`, forest green `#2E7D32`
-- **Font:** Nunito, Raleway
-- **Shape:** Softly rounded — gentle peaks and valleys
-- **Animations:** Frost-in fade on page load, mountain breath on cards, frosted-glass effect using backdrop-filter, peak glow on header
 
-### Heavy Metal
-- **Colors:** Pure black `#0A0A0A`, blood red `#8B0000`, chrome silver `#C0C0C0`
-- **Font:** Metal Mania (distressed), Oswald, Bebas Neue
-- **Shape:** Zero tolerance — all sharp metal edges; buttons use parallelogram clip-path
-- **Animations:** Ember glow on headings, lightning-strike flicker, metal shake on card hover, chrome-reflect shimmer, 3D stamped-metal press on buttons
+![Alpine Point of Sale](screenshots/alpine.png)
+
+![Alpine Invoice](screenshots/alpine_checkout.png)
+
+### Rock'n'Roll
+
+![Rock'n'Roll Point of Sale](screenshots/rock.png)
+
+![Rock'n'Roll Invoice](screenshots/rock_checkout.png)
 
 ### The Matrix
-- **Colors:** Pure black `#000000` with matrix green `#00FF41` on everything
-- **Font:** Share Tech Mono, VT323 (retro terminal)
-- **Shape:** Terminal-sharp — zero border-radius throughout
-- **Animations:** Scanline overlay on body, green pulse on all green elements, glitch-horizontal on headings, cursor blink on focused inputs, flicker animation on body
 
-### West Coast Indigenous Art
-- **Colors:** Birch bark cream `#F5EFE0`, cedar red `#C63B2A`, Pacific turquoise `#3A9EA5`, deep navy `#1B2B4B`
-- **Font:** Josefin Sans, Cinzel (elegant geometric), Libre Baskerville
-- **Shape:** Organic ovoid forms inspired by formline art; cards have thick cedar-red top border
-- **Animations:** Tide-in wave on cards, cedar glow pulse on buttons, raven wing on hover, dual-color progress bar (red to turquoise)
+![Matrix Point of Sale](screenshots/matrix.png)
+
+![Matrix Invoice](screenshots/matrix_checkout.png)
+
+### West Coast
+
+![West Coast Point of Sale](screenshots/west-coast.png)
+
+![West Coast Invoice](screenshots/west-coast_checkout.png)
 
 ---
 ## License
